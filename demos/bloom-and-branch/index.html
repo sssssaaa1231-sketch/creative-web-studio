@@ -1,1 +1,824 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bloom & Branch | Demo Website</title><link rel="stylesheet" href="style.css"></head><body><header class="demohead"><a class="brand" href="#home">Bloom & Branch</a><button class="toggle" aria-label="Menu">☰</button><nav><a href="#home">Home</a><a href="#story">About</a><a href="#offer">Explore</a><a class="navbtn" href="#contact">Contact</a></nav></header><main><section class="demohero" id="home" style="--photo:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1500&q=85')"><p class="eyebrow">A THOUGHTFUL EXPERIENCE</p><h1>A little beauty<br><em>goes a long way.</em></h1><p>Thoughtful bouquets, seasonal stems and beautiful details for life's everyday moments.</p><a class="btn" href="#offer">Explore More ↓</a></section><section class="section" id="story"><div class="sectiontitle"><p class="eyebrow">OUR APPROACH</p><h2>Bloom & Branch</h2><p>Made with care, creativity and attention to detail.</p></div><div class="tiles"><article class="tile"><b>✿ Everyday Bouquets</b><p>Fresh, simple arrangements to brighten an ordinary day.</p></article><article class="tile"><b>❀ Celebration Flowers</b><p>Thoughtful flowers for moments worth celebrating.</p></article><article class="tile"><b>✧ Seasonal Stems</b><p>A changing collection inspired by the season.</p></article></div></section><section class="band"><h2>Send a flower enquiry starts here.</h2><a class="btn" href="#contact">Get in Touch ↗</a></section><section class="section" id="offer"><div class="sectiontitle"><p class="eyebrow">DISCOVER MORE</p><h2>Thoughtful details, made for you.</h2></div><div class="tiles"><article class="tile"><b>Personal Touch</b><p>A considered approach to every customer.</p></article><article class="tile"><b>Quality First</b><p>Careful choices and attention to detail.</p></article><article class="tile"><b>Made with Care</b><p>A welcoming experience from start to finish.</p></article></div></section><section class="section" id="contact"><div class="sectiontitle"><p class="eyebrow">SAY HELLO</p><h2>Send a flower enquiry</h2><p>This is a demo form only. It does not send a real order or booking.</p></div><form class="demoform"><label>Your name</label><input required placeholder="Your name"><label>Email address</label><input type="email" required placeholder="you@example.com"><label>Occasion</label><select required><option value="">Choose occasion</option><option>Birthday</option><option>Thank you</option><option>Celebration</option><option>Just because</option></select><button class="btn">Submit Request ↗</button><p class="demo-status" aria-live="polite"></p></form></section></main><a class="back" href="../../work.html">← Back to Portfolio Projects</a><footer class="footer">© 2026 Bloom & Branch · Website concept demo<br><a href="#home">Back to top ↑</a></footer><script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom & Branch | Flower Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#263e32;
+  --deep:#1b3026;
+  --cream:#f8f6ef;
+  --white:#fffefa;
+  --pink:#ead8d2;
+  --gold:#b99b6b;
+  --muted:#7a8179;
+  --border:#e9e5dc;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--cream);
+  color:var(--green);
+  font-family:'DM Sans',sans-serif;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+.topbar {
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:10px;
+  font-size:11px;
+  letter-spacing:1.5px;
+}
+header {
+  height:82px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  font-weight:600;
+}
+.logo span {color:#bd947e}
+nav {display:flex;gap:30px;align-items:center}
+nav a {font-size:13px;color:#566257}
+nav a:hover {color:#b78e73}
+.header-actions {display:flex;gap:13px;align-items:center}
+.icon-btn {
+  border:1px solid var(--border);
+  background:white;
+  color:var(--green);
+  padding:12px 15px;
+  border-radius:30px;
+}
+.cart-btn {
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:13px 20px;
+  border-radius:30px;
+}
+.cart-count {
+  background:#d6b9a9;
+  color:#20362b;
+  border-radius:20px;
+  padding:2px 7px;
+  margin-left:5px;
+  font-size:11px;
+}
+.hero {
+  min-height:490px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#eee6df;
+}
+.hero-copy {
+  padding:90px 12% 80px 15%;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  color:#9a7864;
+  margin-bottom:20px;
+}
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,5vw,67px);
+  font-weight:500;
+  line-height:1.12;
+  margin-bottom:22px;
+}
+.hero h1 em {color:#a7786b;font-weight:400}
+.hero-copy>p:not(.eyebrow) {
+  color:#66736b;
+  line-height:1.9;
+  font-size:14px;
+  max-width:420px;
+  margin-bottom:30px;
+}
+.primary-btn {
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:3px;
+  padding:15px 25px;
+  font-size:12px;
+  letter-spacing:.7px;
+  transition:.25s;
+}
+.primary-btn:hover {background:#496451;transform:translateY(-2px)}
+.hero-image {
+  min-height:490px;
+  background:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85') center/cover;
+}
+.benefits {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  padding:27px 8%;
+  background:white;
+  border-bottom:1px solid var(--border);
+}
+.benefit {text-align:center;padding:10px}
+.benefit b {font-size:12px;display:block;margin-bottom:6px}
+.benefit span {font-size:11px;color:var(--muted)}
+.shop {
+  padding:85px 7%;
+}
+.section-head {text-align:center;margin-bottom:40px}
+.section-head h2 {
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  font-weight:500;
+  margin-bottom:12px;
+}
+.section-head p:last-child {color:var(--muted);font-size:13px}
+.shop-tools {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+  margin-bottom:27px;
+  flex-wrap:wrap;
+}
+.categories {display:flex;gap:9px;flex-wrap:wrap}
+.cat-btn {
+  padding:10px 17px;
+  border:1px solid #dcd8ce;
+  background:transparent;
+  color:#536054;
+  border-radius:30px;
+  font-size:11px;
+  transition:.2s;
+}
+.cat-btn:hover,.cat-btn.active {
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+.search {
+  padding:12px 17px;
+  border:1px solid #dedbd2;
+  background:white;
+  border-radius:30px;
+  width:220px;
+  outline:none;
+  font-size:12px;
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:27px 19px;
+}
+.product {background:white;min-width:0}
+.product-image {
+  position:relative;
+  height:260px;
+  overflow:hidden;
+  background:#eee9df;
+}
+.product-image img {
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .55s;
+}
+.product:hover .product-image img {transform:scale(1.06)}
+.product-tag {
+  position:absolute;
+  top:13px;left:13px;
+  background:#fffefa;
+  padding:7px 10px;
+  font-size:9px;
+  letter-spacing:1px;
+  color:var(--green);
+}
+.product-info {padding:17px 16px 20px}
+.product-category {
+  font-size:9px;
+  letter-spacing:1.5px;
+  color:#a47c69;
+  margin-bottom:7px;
+}
+.product h3 {
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  font-weight:500;
+  margin-bottom:8px;
+}
+.product-desc {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  min-height:36px;
+}
+.product-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:17px;
+  gap:8px;
+}
+.price {font-size:14px;font-weight:700}
+.add-btn {
+  border:1px solid var(--green);
+  color:var(--green);
+  background:white;
+  padding:10px 12px;
+  font-size:10px;
+  transition:.2s;
+}
+.add-btn:hover {background:var(--green);color:white}
+.empty-products {
+  grid-column:1/-1;
+  text-align:center;
+  padding:50px;
+  color:var(--muted);
+}
+.story {
+  padding:75px 10%;
+  background:#e9e0d7;
+  text-align:center;
+}
+.story h2 {
+  font-family:'Playfair Display',serif;
+  font-size:39px;
+  font-weight:500;
+  margin-bottom:15px;
+}
+.story p {
+  color:#66736b;
+  line-height:1.9;
+  max-width:650px;
+  margin:auto;
+  font-size:13px;
+}
+.newsletter {
+  padding:65px 15px;
+  background:var(--green);
+  color:white;
+  text-align:center;
+}
+.newsletter h2 {
+  font-family:'Playfair Display',serif;
+  font-size:34px;
+  font-weight:500;
+  margin-bottom:10px;
+}
+.newsletter p {font-size:12px;color:#d4ddd4}
+footer {
+  background:var(--deep);
+  color:white;
+  padding:35px 7%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  font-size:11px;
+  color:#d3ddd4;
+}
+.footer-logo {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  color:white;
+}
+
+/* Cart panel */
+.overlay {
+  position:fixed;inset:0;
+  background:#15251dcc;
+  z-index:40;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+.overlay.show {opacity:1;visibility:visible}
+.cart-panel {
+  position:fixed;
+  top:0;right:0;
+  height:100%;
+  width:min(440px,100%);
+  background:#fffefa;
+  z-index:50;
+  transform:translateX(105%);
+  transition:.35s ease;
+  display:flex;
+  flex-direction:column;
+  box-shadow:-10px 0 35px #0002;
+}
+.cart-panel.open {transform:translateX(0)}
+.cart-head {
+  padding:25px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.cart-head h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:25px;
+}
+.close-btn {
+  border:0;background:none;
+  font-size:25px;color:var(--green);
+}
+.cart-items {padding:20px;overflow-y:auto;flex:1}
+.cart-item {
+  display:grid;
+  grid-template-columns:85px 1fr;
+  gap:14px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.cart-item img {width:85px;height:95px;object-fit:cover}
+.cart-item h4 {
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-weight:500;
+}
+.cart-item p {font-size:12px;color:var(--muted);margin:6px 0}
+.quantity {
+  display:flex;align-items:center;gap:12px;
+  margin-top:9px;
+}
+.quantity button {
+  width:27px;height:27px;
+  border:1px solid var(--border);
+  background:white;color:var(--green);
+}
+.remove-btn {
+  border:0;background:none;color:#a87568;
+  font-size:10px;margin-left:10px;
+}
+.cart-bottom {
+  padding:22px;
+  border-top:1px solid var(--border);
+}
+.total-line {
+  display:flex;justify-content:space-between;
+  margin:9px 0;font-size:13px;
+}
+.total-line.grand {
+  font-size:17px;font-weight:700;
+  padding-top:13px;border-top:1px solid var(--border);
+}
+.checkout-btn {width:100%;margin-top:16px}
+.cart-empty {text-align:center;padding:55px 15px;color:var(--muted);font-size:13px}
+
+/* Checkout */
+.checkout-modal {
+  position:fixed;inset:0;
+  z-index:60;
+  display:none;
+  align-items:center;justify-content:center;
+  padding:15px;
+  background:#15251dcc;
+}
+.checkout-modal.show {display:flex}
+.checkout-box {
+  width:min(480px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  background:var(--white);
+  padding:30px;
+  border-radius:8px;
+}
+.checkout-box h2 {
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:500;
+  margin-bottom:8px;
+}
+.checkout-box>p {color:var(--muted);font-size:12px;margin-bottom:22px}
+.form-group {margin-bottom:15px}
+.form-group label {
+  display:block;font-size:11px;
+  margin-bottom:7px;font-weight:600;
+}
+.form-group input,.form-group textarea {
+  width:100%;padding:13px;
+  border:1px solid var(--border);
+  background:white;outline:none;
+  font-size:12px;border-radius:3px;
+}
+.form-group input:focus,.form-group textarea:focus {border-color:var(--gold)}
+.form-group textarea {min-height:75px;resize:vertical}
+.checkout-actions {display:flex;gap:10px;margin-top:20px}
+.checkout-actions button {flex:1}
+.secondary-btn {
+  background:white;border:1px solid var(--border);
+  padding:13px;color:var(--green);
+}
+.confirmation {
+  display:none;
+  padding:25px;
+  text-align:center;
+  background:#edf2eb;
+  color:var(--green);
+  margin-top:15px;
+  line-height:1.7;
+  font-size:13px;
+}
+.confirmation.show {display:block}
+@media(max-width:1000px) {
+  .products {grid-template-columns:repeat(3,1fr)}
+  header {padding:0 4%}
+  nav {gap:15px}
+}
+@media(max-width:700px) {
+  header {height:auto;min-height:75px;flex-wrap:wrap;padding:15px 5%}
+  nav {order:3;width:100%;justify-content:center;padding-top:15px;gap:17px;flex-wrap:wrap}
+  nav a {font-size:11px}
+  .logo {font-size:22px}
+  .hero {grid-template-columns:1fr}
+  .hero-copy {padding:65px 8%}
+  .hero-image {min-height:300px}
+  .products {grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}
+  .product-image {height:210px}
+  .product-info {padding:13px 10px}
+  .product h3 {font-size:16px}
+  .add-btn {padding:9px 8px;font-size:9px}
+  .shop {padding:60px 5%}
+  .section-head h2 {font-size:33px}
+  .benefits {padding:20px 3%}
+  .benefit b {font-size:10px}
+  .benefit span {font-size:9px}
+  .shop-tools {align-items:stretch}
+  .search {width:100%}
+}
+@media(max-width:390px) {
+  .products {grid-template-columns:1fr}
+  .product-image {height:270px}
+}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="topbar">COMPLIMENTARY DELIVERY ON ORDERS ABOVE PKR 5,000</div>
+
+<header>
+  <a class="logo" href="#home">Bloom <span>&</span> Branch.</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop All</a>
+    <a href="#story">Our Story</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="cart-btn" id="openCart">Bag <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+<a href="../../index.html" class="back-main">
+  ← Back to Main Website
+</a>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow">FLOWERS FOR EVERY MOMENT</p>
+    <h1>Make every day<br><em>a little more beautiful.</em></h1>
+    <p>Thoughtfully arranged flowers, carefully selected blooms and meaningful gifts to make life's special moments unforgettable.</p>
+    <a href="#shop" class="primary-btn">EXPLORE COLLECTION ↗</a>
+  </div>
+  <div class="hero-image"></div>
+</section>
+
+<section class="benefits">
+  <div class="benefit"><b>✿ Thoughtfully Arranged</b><span>Every bouquet made with care</span></div>
+  <div class="benefit"><b>❀ Fresh Flower Selection</b><span>Beautiful blooms for every occasion</span></div>
+  <div class="benefit"><b>✧ Easy Shopping</b><span>A simple and convenient experience</span></div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="section-head">
+    <p class="eyebrow">THE FLOWER SHOP</p>
+    <h2>Find Your Perfect Flowers</h2>
+    <p>Discover a collection designed to make every moment special.</p>
+  </div>
+
+  <div class="shop-tools">
+    <div class="categories" id="categories">
+      <button class="cat-btn active" data-category="All">All Flowers</button>
+      <button class="cat-btn" data-category="Roses">Roses</button>
+      <button class="cat-btn" data-category="Tulips">Tulips</button>
+      <button class="cat-btn" data-category="Lilies">Lilies</button>
+      <button class="cat-btn" data-category="Sunflowers">Sunflowers</button>
+      <button class="cat-btn" data-category="Orchids">Orchids</button>
+    </div>
+    <input class="search" id="searchInput" type="search" placeholder="Search flowers...">
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="story" id="story">
+  <p class="eyebrow">A LITTLE ABOUT US</p>
+  <h2>Flowers with a feeling.</h2>
+  <p>At Bloom & Branch, we believe flowers are more than beautiful arrangements. They are thoughtful gestures, heartfelt celebrations and small reminders that make ordinary days feel special. Every collection is created with care and attention to detail.</p>
+</section>
+
+<section class="newsletter" id="contact">
+  <p class="eyebrow" style="color:#d6b99c">LET'S STAY CONNECTED</p>
+  <h2>A little beauty, delivered.</h2>
+  <p>Explore our collection and find something beautiful to share.</p>
+  <a href="#shop" class="primary-btn" style="display:inline-block;margin-top:20px;background:#eee6df;color:#263e32">SHOP THE COLLECTION</a>
+</section>
+</main>
+
+<footer>
+  <div class="footer-logo">Bloom & Branch</div>
+  <span>Thoughtful flowers for meaningful moments.</span>
+  <span>© 2026 Bloom & Branch · Demo Store</span>
+  <a href="../../work.html">← Back to Portfolio</a>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h2>Your Shopping Bag</h2>
+    <button class="close-btn" id="closeCart" aria-label="Close cart">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-bottom">
+    <div class="total-line"><span>Subtotal</span><strong id="subtotal">PKR 0</strong></div>
+    <div class="total-line"><span>Delivery</span><strong id="delivery">PKR 0</strong></div>
+    <div class="total-line grand"><span>Total</span><strong id="grandTotal">PKR 0</strong></div>
+    <button class="primary-btn checkout-btn" id="checkoutBtn">PROCEED TO CHECKOUT →</button>
+  </div>
+</aside>
+
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-box">
+    <h2>Complete Your Order</h2>
+    <p>Enter your details to complete this demonstration checkout.</p>
+    <form id="checkoutForm">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input name="name" required placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input name="email" type="email" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input name="phone" type="tel" required placeholder="Your phone number">
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <textarea name="address" required placeholder="Enter your delivery address"></textarea>
+      </div>
+      <div class="checkout-actions">
+        <button type="button" class="secondary-btn" id="cancelCheckout">Back</button>
+        <button type="submit" class="primary-btn">PLACE DEMO ORDER</button>
+      </div>
+    </form>
+    <div class="confirmation" id="confirmation" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+const products = [
+ {id:1,name:"Classic Red Roses",category:"Roses",price:3200,tag:"BESTSELLER",desc:"A timeless bouquet of romantic red roses.",image:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=85"},
+ {id:2,name:"Blush Pink Roses",category:"Roses",price:3500,tag:"POPULAR",desc:"Soft pink roses for thoughtful moments.",image:"https://images.unsplash.com/photo-1548094967-e25a127d1d2e?auto=format&fit=crop&w=700&q=85"},
+ {id:3,name:"White Rose Elegance",category:"Roses",price:3800,tag:"ELEGANT",desc:"Beautiful white roses in a graceful arrangement.",image:"https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=700&q=85"},
+ {id:4,name:"Pastel Tulip Mix",category:"Tulips",price:4200,tag:"NEW",desc:"A charming mix of soft seasonal tulips.",image:"https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=85"},
+ {id:5,name:"Pink Tulip Bouquet",category:"Tulips",price:3900,tag:"FRESH PICK",desc:"Delicate pink tulips for a cheerful surprise.",image:"https://images.unsplash.com/photo-1496857239036-1fb137683000?auto=format&fit=crop&w=700&q=85"},
+ {id:6,name:"White Lily Collection",category:"Lilies",price:4500,tag:"FAVOURITE",desc:"Elegant lilies with a fresh and graceful look.",image:"https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=85"},
+ {id:7,name:"Pink Lily Bouquet",category:"Lilies",price:4700,tag:"ELEGANT",desc:"Lovely pink lilies arranged with care.",image:"https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=700&q=85"},
+ {id:8,name:"Golden Sunflowers",category:"Sunflowers",price:2900,tag:"CHEERFUL",desc:"Bright sunflowers to bring a little sunshine.",image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85"},
+ {id:9,name:"Sunshine Bouquet",category:"Sunflowers",price:3400,tag:"POPULAR",desc:"A warm bouquet inspired by sunny afternoons.",image:"https://images.unsplash.com/photo-1597848212624-e6c3b3e1e9f2?auto=format&fit=crop&w=700&q=85"},
+ {id:10,name:"Purple Orchid Grace",category:"Orchids",price:5200,tag:"PREMIUM",desc:"A sophisticated orchid arrangement for special spaces.",image:"https://images.unsplash.com/photo-1566907225472-514a8b1e1b6e?auto=format&fit=crop&w=700&q=85"},
+ {id:11,name:"White Orchid Charm",category:"Orchids",price:5600,tag:"PREMIUM",desc:"A refined white orchid arrangement.",image:"https://images.unsplash.com/photo-1566945984208-4e9e7b5e4a0b?auto=format&fit=crop&w=700&q=85"},
+ {id:12,name:"Mixed Garden Bouquet",category:"Mixed",price:4900,tag:"SPECIAL",desc:"A colourful combination of beautiful seasonal flowers.",image:"https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=700&q=85"}
+];
+
+let cart = [];
+let activeCategory = "All";
+
+const productArea = document.getElementById("products");
+const cartPanel = document.getElementById("cartPanel");
+const overlay = document.getElementById("overlay");
+
+function money(value) {
+ return "PKR " + value.toLocaleString("en-PK");
+}
+
+function renderProducts() {
+ const query = document.getElementById("searchInput").value.toLowerCase().trim();
+ const filtered = products.filter(p =>
+  (activeCategory === "All" || p.category === activeCategory) &&
+  (p.name.toLowerCase().includes(query) ||
+   p.category.toLowerCase().includes(query) ||
+   p.desc.toLowerCase().includes(query))
+ );
+
+ if (!filtered.length) {
+  productArea.innerHTML = '<div class="empty-products">No flowers found. Try another search.</div>';
+  return;
+ }
+
+ productArea.innerHTML = filtered.map(p => `
+  <article class="product">
+   <div class="product-image">
+    <img src="${p.image}" alt="${p.name}" loading="lazy">
+    <span class="product-tag">${p.tag}</span>
+   </div>
+   <div class="product-info">
+    <p class="product-category">${p.category.toUpperCase()}</p>
+    <h3>${p.name}</h3>
+    <p class="product-desc">${p.desc}</p>
+    <div class="product-bottom">
+     <span class="price">${money(p.price)}</span>
+     <button class="add-btn" onclick="addToCart(${p.id})">ADD TO BAG +</button>
+    </div>
+   </div>
+  </article>
+ `).join("");
+}
+
+function addToCart(id) {
+ const item = cart.find(p => p.id === id);
+ if (item) item.qty++;
+ else cart.push({...products.find(p => p.id === id),qty:1});
+ renderCart();
+ openCart();
+}
+
+function changeQty(id,amount) {
+ const item = cart.find(p => p.id === id);
+ if (!item) return;
+ item.qty += amount;
+ if (item.qty <= 0) cart = cart.filter(p => p.id !== id);
+ renderCart();
+}
+
+function removeItem(id) {
+ cart = cart.filter(p => p.id !== id);
+ renderCart();
+}
+
+function renderCart() {
+ const count = cart.reduce((sum,p) => sum + p.qty,0);
+ const subtotal = cart.reduce((sum,p) => sum + p.price*p.qty,0);
+ const delivery = subtotal === 0 || subtotal >= 5000 ? 0 : 250;
+ const total = subtotal + delivery;
+
+ document.getElementById("cartCount").textContent = count;
+ document.getElementById("subtotal").textContent = money(subtotal);
+ document.getElementById("delivery").textContent = delivery ? money(delivery) : (subtotal ? "FREE" : money(0));
+ document.getElementById("grandTotal").textContent = money(total);
+
+ const area = document.getElementById("cartItems");
+ if (!cart.length) {
+  area.innerHTML = '<div class="cart-empty"><h3 style="font-family:Playfair Display,serif;font-size:23px;margin-bottom:10px">Your bag is waiting.</h3><p>Discover something beautiful for someone special.</p></div>';
+ } else {
+  area.innerHTML = cart.map(p => `
+   <div class="cart-item">
+    <img src="${p.image}" alt="${p.name}">
+    <div>
+     <h4>${p.name}</h4>
+     <p>${money(p.price)}</p>
+     <div class="quantity">
+      <button onclick="changeQty(${p.id},-1)" aria-label="Decrease quantity">−</button>
+      <span>${p.qty}</span>
+      <button onclick="changeQty(${p.id},1)" aria-label="Increase quantity">+</button>
+      <button class="remove-btn" onclick="removeItem(${p.id})">REMOVE</button>
+     </div>
+    </div>
+   </div>
+  `).join("");
+ }
+ document.getElementById("checkoutBtn").disabled = !cart.length;
+ document.getElementById("checkoutBtn").style.opacity = cart.length ? "1" : ".45";
+}
+
+function openCart() {
+ cartPanel.classList.add("open");
+ overlay.classList.add("show");
+}
+function closeCart() {
+ cartPanel.classList.remove("open");
+ overlay.classList.remove("show");
+}
+
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",closeCart);
+overlay.addEventListener("click",closeCart);
+
+document.getElementById("categories").addEventListener("click",e => {
+ const btn = e.target.closest(".cat-btn");
+ if (!btn) return;
+ document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+ btn.classList.add("active");
+ activeCategory = btn.dataset.category;
+ renderProducts();
+});
+
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+
+document.getElementById("checkoutBtn").addEventListener("click",() => {
+ if (!cart.length) return;
+ closeCart();
+ document.getElementById("checkoutModal").classList.add("show");
+ document.getElementById("confirmation").classList.remove("show");
+ document.getElementById("checkoutForm").style.display = "block";
+});
+
+document.getElementById("cancelCheckout").addEventListener("click",() => {
+ document.getElementById("checkoutModal").classList.remove("show");
+});
+
+document.getElementById("checkoutForm").addEventListener("submit",e => {
+ e.preventDefault();
+ if (!cart.length) return;
+ const form = new FormData(e.target);
+ const name = form.get("name");
+ const orderTotal = cart.reduce((sum,p) => sum + p.price*p.qty,0);
+ const delivery = orderTotal >= 5000 ? 0 : 250;
+ const orderNumber = "BB-" + Math.floor(10000 + Math.random()*90000);
+
+ document.getElementById("checkoutForm").style.display = "none";
+ const confirmation = document.getElementById("confirmation");
+ confirmation.innerHTML = `
+  <h3 style="font-family:Playfair Display,serif;font-size:25px;margin-bottom:12px">Thank you, ${name}!</h3>
+  <p>Your demo order has been prepared successfully.</p>
+  <p><strong>Reference:</strong> ${orderNumber}</p>
+  <p><strong>Order total:</strong> ${money(orderTotal+delivery)}</p>
+  <p style="margin-top:12px">This is a portfolio demonstration. No real order or payment has been submitted.</p>
+  <button class="primary-btn" style="margin-top:20px" id="finishOrder">CONTINUE SHOPPING</button>
+ `;
+ confirmation.classList.add("show");
+ cart = [];
+ renderCart();
+ document.getElementById("finishOrder").addEventListener("click",() => {
+  document.getElementById("checkoutModal").classList.remove("show");
+  e.target.reset();
+  confirmation.classList.remove("show");
+ });
+});
+
+renderProducts();
+renderCart();
+</script>
+
+<!-- CUSTOMER LOGIN SECTION -->
+<section class="account-section" id="account">
+  <div class="account-container">
+    <p class="account-label">BLOOM & BRANCH ACCOUNT</p>
+    <h2>Welcome Back</h2>
+    <p class="account-subtitle">Sign in or create an account to enjoy a personal shopping experience.</p>
+
+    <div class="account-tabs">
+      <button type="button" class="account-tab active" id="loginTab">Login</button>
+      <button type="button" class="account-tab" id="signupTab">Sign Up</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter your email" required>
+
+      <label>Password</label>
+      <input type="password" placeholder="Enter your password" required minlength="6">
+
+      <button type="submit" class="account-submit">Login to Account</button>
+    </form>
+
+    <form id="signupForm" hidden>
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your name" required>
+
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter your email" required>
+
+      <label>Password</label>
+      <input type="password" placeholder="Create a password" required minlength="6">
+
+      <button type="submit" class="account-submit">Create Account</button>
+    </form>
+
+    <p id="accountMessage" class="account-message" aria-live="polite"></p>
+    <p class="account-note">Demo account interface — no real account or password is stored.</p>
+  </div>
+</section>
+</body>
+</html>

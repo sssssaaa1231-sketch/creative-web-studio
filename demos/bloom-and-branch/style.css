@@ -4,3 +4,144 @@
 
 .demohead{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:var(--p);position:sticky;top:0;z-index:5}.demohero{padding:85px 9%;min-height:460px;display:flex;flex-direction:column;justify-content:center;color:white;background:linear-gradient(90deg,#17291fdd,#17291f66),var(--photo) center/cover}.demohero h1{font:600 clamp(43px,7vw,70px)/1.1 'Playfair Display'}.demohero p{max-width:480px;color:#eee;margin:18px 0 24px}.section{padding:65px 9%}.sectiontitle{text-align:center;margin-bottom:30px}.sectiontitle h2{font:600 34px 'Playfair Display';color:var(--g)}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{background:var(--p);padding:25px}.tile b{font:600 20px 'Playfair Display';color:var(--g)}.tile p{font-size:12px;color:var(--m);margin-top:8px}.band{text-align:center;background:var(--g);color:white;padding:55px 20px}.band h2{font:600 32px 'Playfair Display';margin-bottom:15px}.demoform{max-width:580px;margin:auto;background:var(--p);padding:27px}.demoform label{display:block;font-size:11px;font-weight:700;margin:12px 0 5px}.demoform input,.demoform select,.demoform textarea{width:100%;padding:11px;border:1px solid #ddd9ce;background:white;font:13px 'DM Sans'}.demoform button{width:100%;margin-top:16px}.demo-status{font-size:11px;color:var(--g);margin-top:10px}.back{display:inline-block;margin:20px 8%;font-size:11px;color:#8b7044;font-weight:700}
 @media(max-width:760px){.demohead{padding:0 6%}.demohead .toggle{display:block}.demohead nav{display:none;position:absolute;top:75px;left:0;right:0;padding:20px;background:var(--p);flex-direction:column;align-items:stretch}.demohead nav.open{display:flex}.section{padding:55px 7%}.tiles{grid-template-columns:1fr}.demohero{padding:65px 7%}}
+
+/* CUSTOMER LOGIN & SIGNUP */
+
+.account-section {
+  padding: 100px 20px;
+  background: #f8f5ed;
+}
+
+.account-container {
+  max-width: 510px;
+  margin: 0 auto;
+  padding: 48px 42px;
+  background: #fff;
+  border: 1px solid #e8e0d2;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(32, 55, 43, 0.08);
+  text-align: center;
+}
+
+.account-label {
+  color: #a68b58;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+
+.account-container h2 {
+  color: #20372b;
+  font-size: 36px;
+  margin: 0 0 12px;
+  font-family: Georgia, serif;
+}
+
+.account-subtitle {
+  color: #778076;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.account-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 5px;
+  background: #f4f0e6;
+  border-radius: 9px;
+}
+
+.account-tab {
+  flex: 1;
+  border: 0;
+  padding: 12px;
+  background: transparent;
+  color: #20372b;
+  cursor: pointer;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.account-tab.active {
+  background: #20372b;
+  color: white;
+}
+
+#loginForm,
+#signupForm {
+  text-align: left;
+}
+
+#loginForm label,
+#signupForm label {
+  display: block;
+  color: #20372b;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 17px 0 8px;
+}
+
+#loginForm input,
+#signupForm input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #deded5;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+#loginForm input:focus,
+#signupForm input:focus {
+  border-color: #a68b58;
+  box-shadow: 0 0 0 3px rgba(166,139,88,.12);
+}
+
+.account-submit {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 8px;
+  background: #20372b;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.account-submit:hover {
+  background: #a68b58;
+}
+
+.account-message {
+  color: #20372b;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.account-note {
+  color: #999;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 22px;
+}
+
+@media(max-width: 600px) {
+  .account-section {
+    padding: 65px 16px;
+  }
+
+  .account-container {
+    padding: 35px 22px;
+  }
+
+  .account-container h2 {
+    font-size: 30px;
+  }
+}
