@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills | Creative Web Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#18382b;
+  --deep:#10271e;
+  --cream:#f7f4ec;
+  --white:#ffffff;
+  --gold:#c5a46b;
+  --muted:#788078;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--deep);
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.container {
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+header {
+  background:var(--deep);
+  color:white;
+  position:relative;
+  z-index:20;
+}
+
+nav {
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+}
+
+.logo span { color:var(--gold); }
+
+.navlinks {
+  display:flex;
+  gap:27px;
+  font-size:13px;
+  color:#d5ded7;
+}
+
+.navlinks a:hover,
+.navlinks .active {
+  color:var(--gold);
+}
+
+.nav-cta {
+  padding:12px 19px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-size:12px;
+}
+
+.menu-btn {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  background:var(--deep);
+  color:white;
+  padding:105px 0 115px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  width:360px;
+  height:360px;
+  border:1px solid #c5a46b35;
+  border-radius:50%;
+  right:-100px;
+  top:35px;
+  box-shadow:0 0 0 45px #c5a46b08,
+             0 0 0 90px #c5a46b05;
+}
+
+.kicker {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+}
+
+h1 {
+  font-size:clamp(48px,7vw,76px);
+  line-height:1.12;
+  max-width:800px;
+}
+
+.hero p {
+  color:#bdc9c0;
+  line-height:1.9;
+  max-width:600px;
+  margin-top:24px;
+  font-size:14px;
+}
+
+.hero-line {
+  width:65px;
+  height:2px;
+  background:var(--gold);
+  margin-top:30px;
+}
+
+/* INTRO */
+
+.section {
+  padding:90px 0;
+}
+
+.intro {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.intro h2 {
+  font-size:42px;
+  line-height:1.2;
+}
+
+.intro-text {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.intro-text p+p {
+  margin-top:16px;
+}
+
+/* SKILLS */
+
+.skills-section {
+  background:#eeeae0;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:48px;
+}
+
+.section-heading h2 {
+  font-size:44px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  margin-top:13px;
+}
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.skill-card {
+  background:white;
+  padding:34px 29px;
+  border:1px solid #e5dfd3;
+  min-height:250px;
+  transition:.3s;
+}
+
+.skill-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px #142b1b12;
+}
+
+.skill-number {
+  color:#a17c43;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.skill-icon {
+  font-size:27px;
+  margin:27px 0 17px;
+  color:var(--gold);
+}
+
+.skill-card h3 {
+  font-size:24px;
+  margin-bottom:13px;
+}
+
+.skill-card p {
+  font-size:13px;
+  line-height:1.9;
+  color:var(--muted);
+}
+
+.tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:20px;
+}
+
+.tags span {
+  background:#f2efe7;
+  padding:8px 11px;
+  font-size:11px;
+  color:#45564b;
+}
+
+/* NEW SKILL BUTTONS */
+
+.explore-btn {
+  display:inline-block;
+  margin-top:23px;
+  padding:12px 18px;
+  background:var(--green);
+  color:white;
+  border:1px solid var(--gold);
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.5px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.explore-btn:hover,
+.explore-btn.active {
+  background:var(--gold);
+  color:var(--deep);
+  transform:translateY(-2px);
+}
+
+/* SKILL DETAILS */
+
+.skill-details {
+  display:none;
+  margin-top:35px;
+  padding:38px;
+  background:white;
+  border:1px solid #e5dfd3;
+  border-left:4px solid var(--gold);
+  box-shadow:0 15px 35px #142b1b12;
+  animation:skillReveal .4s ease;
+}
+
+.skill-details.show {
+  display:block;
+}
+
+.skill-details .detail-kicker {
+  color:#a17c43;
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.skill-details h2 {
+  font-size:32px;
+  margin-bottom:15px;
+  color:var(--green);
+}
+
+.skill-details p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  max-width:850px;
+}
+
+.skill-details ul {
+  margin:18px 0 0 20px;
+  color:#45564b;
+  font-size:13px;
+  line-height:2.1;
+}
+
+@keyframes skillReveal {
+  from {
+    opacity:0;
+    transform:translateY(15px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* AI SECTION */
+
+.ai-section {
+  background:var(--deep);
+  color:white;
+}
+
+.ai-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.ai-section h2 {
+  font-size:43px;
+  line-height:1.2;
+}
+
+.ai-section .description {
+  color:#bdc9c0;
+  font-size:14px;
+  line-height:2;
+  margin-top:20px;
+}
+
+.ai-box {
+  border:1px solid #c5a46b55;
+  padding:35px;
+  background:#ffffff08;
+}
+
+.ai-box .small-title {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.ai-box h3 {
+  font-size:27px;
+  margin:17px 0;
+}
+
+.ai-list {
+  list-style:none;
+}
+
+.ai-list li {
+  border-top:1px solid #ffffff20;
+  padding:15px 0;
+  color:#d1d9d3;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.ai-list li:before {
+  content:"✓";
+  color:var(--gold);
+  margin-right:12px;
+}
+
+/* WORK APPROACH */
+
+.approach-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.approach-card {
+  padding:28px 25px;
+  border-top:1px solid var(--gold);
+}
+
+.approach-card small {
+  color:#a17c43;
+  letter-spacing:2px;
+  font-size:11px;
+}
+
+.approach-card h3 {
+  font-size:23px;
+  margin:17px 0 12px;
+}
+
+.approach-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+/* CTA */
+
+.cta {
+  background:#ece8dd;
+  text-align:center;
+  padding:85px 20px;
+}
+
+.cta h2 {
+  font-size:clamp(32px,5vw,43px);
+}
+
+.cta p {
+  max-width:550px;
+  margin:17px auto 27px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.btn {
+  display:inline-block;
+  padding:15px 24px;
+  background:var(--green);
+  color:white;
+  font-size:12px;
+  transition:.3s;
+}
+
+.btn:hover {
+  background:var(--gold);
+  color:var(--deep);
+}
+
+/* FOOTER */
+
+footer {
+  background:#0b1d15;
+  color:#aeb8b0;
+  padding:28px 0;
+  font-size:12px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+footer span { color:var(--gold); }
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .navlinks {
+    display:none;
+    position:absolute;
+    top:82px;
+    left:0;
+    right:0;
+    background:var(--deep);
+    padding:25px 5%;
+    flex-direction:column;
+    z-index:10;
+  }
+
+  .navlinks.open { display:flex; }
+  .menu-btn { display:block; }
+  .nav-cta { display:none; }
+
+  .intro,
+  .ai-layout {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .skills-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .approach-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:550px) {
+  .skills-grid {
+    grid-template-columns:1fr;
+  }
+
+  .section { padding:65px 0; }
+  .hero { padding:80px 0; }
+
+  .skill-details {
+    padding:25px 20px;
+  }
+
+  .skill-details h2 {
+    font-size:26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+
+      <a href="index.html" class="logo">Creative<span>.</span></a>
+
+      <div class="navlinks" id="navlinks">
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="services.html">Services</a>
+        <a href="skills.html" class="active">Skills</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <a href="contact.html" class="nav-cta">LET'S TALK ↗</a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container">
+
+    <div class="kicker">MY CAPABILITIES</div>
+
+    <h1>Skills built through learning, practice & creativity.</h1>
+
+    <p>
+      A growing technical skill set focused on programming,
+      web development and AI-assisted digital creation.
+      Always learning, exploring and improving.
+    </p>
+
+    <div class="hero-line"></div>
+
+  </div>
+</section>
+
+<!-- INTRO -->
+
+<section class="section">
+  <div class="container intro">
+
+    <div>
+      <div class="kicker">BEHIND THE WORK</div>
+      <h2>Learning the tools. Building the experience.</h2>
+    </div>
+
+    <div class="intro-text">
+      <p>
+        My technical journey combines programming fundamentals
+        with an interest in modern website development.
+        I enjoy understanding how digital experiences are structured
+        and bringing ideas to life through code.
+      </p>
+
+      <p>
+        I am continuously developing my skills through coursework,
+        independent practice and hands-on website projects.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS CARDS -->
+
+<section class="section skills-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="kicker">TECHNICAL TOOLKIT</div>
+      <h2>My Skills & Knowledge</h2>
+      <p>A practical overview of the technologies and tools I work with.</p>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-number">01 / PROGRAMMING</div>
+        <div class="skill-icon">&lt;/&gt;</div>
+        <h3>Programming Languages</h3>
+        <p>Programming fundamentals and problem-solving through code.</p>
+        <div class="tags">
+          <span>C</span>
+          <span>C++</span>
+          <span>Java</span>
+        </div>
+        <button class="explore-btn" onclick="showSkill('programming', this)">EXPLORE SKILL ↗</button>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-number">02 / WEB BASICS</div>
+        <div class="skill-icon">⌘</div>
+        <h3>Web Technologies</h3>
+        <p>Understanding the structure and styling of web pages.</p>
+        <div class="tags">
+          <span>HTML</span>
+          <span>CSS</span>
+        </div>
+        <button class="explore-btn" onclick="showSkill('web', this)">EXPLORE SKILL ↗</button>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-number">03 / AI DEVELOPMENT</div>
+        <div class="skill-icon">✳</div>
+        <h3>AI-Assisted Coding</h3>
+        <p>Using AI tools as a development assistant to explore ideas and improve coding workflows.</p>
+        <div class="tags">
+          <span>AI-assisted code</span>
+          <span>Code understanding</span>
+          <span>Debugging support</span>
+        </div>
+        <button class="explore-btn" onclick="showSkill('ai', this)">EXPLORE SKILL ↗</button>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-number">04 / DEVELOPMENT TOOLS</div>
+        <div class="skill-icon">▣</div>
+        <h3>Development Tools</h3>
+        <p>Working with essential tools for writing, managing and previewing website projects.</p>
+        <div class="tags">
+          <span>VS Code</span>
+          <span>GitHub</span>
+          <span>Live Server</span>
+        </div>
+        <button class="explore-btn" onclick="showSkill('tools', this)">EXPLORE SKILL ↗</button>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-number">05 / DESIGN</div>
+        <div class="skill-icon">◇</div>
+        <h3>Web Design Basics</h3>
+        <p>Creating organized layouts with attention to visual consistency and usability.</p>
+        <div class="tags">
+          <span>Page Layout</span>
+          <span>UI Basics</span>
+          <span>Responsive Design</span>
+        </div>
+        <button class="explore-btn" onclick="showSkill('design', this)">EXPLORE SKILL ↗</button>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-number">06 / PROBLEM SOLVING</div>
+        <div class="skill-icon">◎</div>
+        <h3>Logical Thinking</h3>
+        <p>Breaking problems into smaller steps and using programming concepts to develop solutions.</p>
+        <div class="tags">
+          <span>Logic Building</span>
+          <span>Problem Solving</span>
+        </div>
+        <button class="explore-btn" onclick="showSkill('logic', this)">EXPLORE SKILL ↗</button>
+      </div>
+
+    </div>
+
+    <!-- INTERACTIVE SKILL DETAILS -->
+
+    <div class="skill-details" id="skillDetails" aria-live="polite">
+      <div class="detail-kicker">SKILL DETAILS</div>
+      <h2 id="skillTitle"></h2>
+      <p id="skillDescription"></p>
+      <ul id="skillPoints"></ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- AI SECTION -->
+
+<section class="section ai-section">
+  <div class="container ai-layout">
+
+    <div>
+      <div class="kicker">MODERN WORKFLOW</div>
+
+      <h2>AI-assisted coding, guided by human thinking.</h2>
+
+      <p class="description">
+        I use AI tools to support the website development process.
+        My approach is to understand the generated code,
+        review its structure, customize the design and test
+        the results rather than simply copying code.
+      </p>
+    </div>
+
+    <div class="ai-box">
+
+      <div class="small-title">AI-ASSISTED WORKFLOW</div>
+
+      <h3>From idea to implementation.</h3>
+
+      <ul class="ai-list">
+        <li>Generating initial code with AI assistance</li>
+        <li>Understanding and customizing code</li>
+        <li>Improving layouts and website content</li>
+        <li>Finding and fixing coding issues with guidance</li>
+        <li>Testing the final website experience</li>
+      </ul>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- APPROACH -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="kicker">MY APPROACH</div>
+      <h2>How I Work</h2>
+      <p>Three principles that guide my learning and development process.</p>
+    </div>
+
+    <div class="approach-grid">
+
+      <div class="approach-card">
+        <small>01 — LEARN</small>
+        <h3>Understand First</h3>
+        <p>I focus on understanding the concepts and purpose behind the tools I use.</p>
+      </div>
+
+      <div class="approach-card">
+        <small>02 — CREATE</small>
+        <h3>Practice Through Projects</h3>
+        <p>I apply my knowledge through practical projects and creative experiments.</p>
+      </div>
+
+      <div class="approach-card">
+        <small>03 — IMPROVE</small>
+        <h3>Keep Growing</h3>
+        <p>I explore better ways to write code, improve designs and develop new abilities.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+
+<section class="cta">
+  <div class="container">
+
+    <div class="kicker">LET'S CONNECT</div>
+
+    <h2>Have an idea worth building?</h2>
+
+    <p>
+      Explore my work and get in touch to discuss a website idea
+      or a potential collaboration.
+    </p>
+
+    <a href="work.html" class="btn">EXPLORE MY WORK ↗</a>
+
+    <a href="contact.html" class="btn" style="margin-left:9px">
+      CONTACT ME ↗
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 <span>Creative Web Studio</span>. All rights reserved.</div>
+    <div>Designed with purpose. Built with care.</div>
+  </div>
+</footer>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuBtn = document.getElementById("menuBtn");
+const navlinks = document.getElementById("navlinks");
+
+menuBtn.addEventListener("click", function() {
+  navlinks.classList.toggle("open");
+});
+
+navlinks.querySelectorAll("a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    navlinks.classList.remove("open");
+  });
+});
+
+/* INTERACTIVE SKILLS */
+
+const skillData = {
+  programming: {
+    title: "Programming Languages",
+    description: "My programming knowledge includes C, C++ and Java. I use these languages to understand programming concepts, write programs and develop logical solutions.",
+    points: [
+      "C programming fundamentals",
+      "C++ programming and object-oriented concepts",
+      "Java programming basics",
+      "Logical thinking and problem-solving"
+    ]
+  },
+
+  web: {
+    title: "Web Technologies",
+    description: "I work with HTML and CSS to create the structure and visual appearance of web pages. These technologies help me build and customize website layouts.",
+    points: [
+      "HTML page structure and elements",
+      "CSS styling, colors and typography",
+      "Organizing website content",
+      "Basic responsive layout concepts"
+    ]
+  },
+
+  ai: {
+    title: "AI-Assisted Coding",
+    description: "I use AI tools as a development assistant to explore website ideas, generate starting code and understand how different parts of a project work.",
+    points: [
+      "Generating initial code with AI guidance",
+      "Understanding and customizing generated code",
+      "Improving website layouts and content",
+      "Getting debugging guidance and testing changes"
+    ]
+  },
+
+  tools: {
+    title: "Development Tools",
+    description: "I use practical development tools to write, preview and publish my website projects.",
+    points: [
+      "Visual Studio Code for editing code",
+      "GitHub for managing and publishing projects",
+      "Live Server for previewing websites",
+      "Organizing project files and folders"
+    ]
+  },
+
+  design: {
+    title: "Web Design Basics",
+    description: "I focus on creating clean and organized website layouts with attention to visual consistency, readability and usability.",
+    points: [
+      "Page layout and content arrangement",
+      "Basic user interface principles",
+      "Color combinations and typography",
+      "Responsive design fundamentals"
+    ]
+  },
+
+  logic: {
+    title: "Logical Thinking",
+    description: "I practice breaking problems into smaller steps and applying programming concepts to understand and develop solutions.",
+    points: [
+      "Breaking problems into smaller tasks",
+      "Understanding step-by-step logic",
+      "Developing problem-solving approaches",
+      "Applying programming fundamentals"
+    ]
+  }
+};
+
+function showSkill(skill, button) {
+
+  const selectedSkill = skillData[skill];
+
+  if (!selectedSkill) return;
+
+  const details = document.getElementById("skillDetails");
+
+  document.getElementById("skillTitle").textContent = selectedSkill.title;
+
+  document.getElementById("skillDescription").textContent = selectedSkill.description;
+
+  const pointsList = document.getElementById("skillPoints");
+
+  pointsList.innerHTML = "";
+
+  selectedSkill.points.forEach(function(point) {
+    const li = document.createElement("li");
+    li.textContent = point;
+    pointsList.appendChild(li);
+  });
+
+  document.querySelectorAll(".explore-btn").forEach(function(btn) {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  details.classList.add("show");
+
+  details.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+</script>
+
+</body>
+</html>
