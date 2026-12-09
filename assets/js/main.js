@@ -1,4 +1,5 @@
 
+
 const t = document.querySelector('.toggle');
 const n = document.querySelector('nav');
 
@@ -38,3 +39,26 @@ if (f) {
     window.open(gmailURL, '_blank');
   });
 }
+document.querySelectorAll(".skill-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const detail = document.getElementById("skillDetail");
+    const title = document.getElementById("skillTitle");
+    const description = document.getElementById("skillDescription");
+
+    const alreadyActive = button.classList.contains("active");
+
+    document.querySelectorAll(".skill-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    if (alreadyActive) {
+      detail.hidden = true;
+      return;
+    }
+
+    button.classList.add("active");
+    title.textContent = button.dataset.title;
+    description.textContent = button.dataset.desc;
+    detail.hidden = false;
+  });
+});
