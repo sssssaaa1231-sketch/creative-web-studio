@@ -1,1 +1,192 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | Creative Studio</title><link rel="stylesheet" href="assets/css/style.css"></head><body><header class="top"><a class="brand" href="index.html">CREATIVE<span>STUDIO ✦</span></a><button class="toggle" aria-label="Menu">☰</button><nav><a href="index.html">Home</a><a href="work.html">My Work</a><a href="services.html">Services</a><a href="about.html">About</a><a class="navbtn" href="contact.html">Contact ↗</a></nav></header><main><section class="pagehero"><p class="eyebrow">LET'S CONNECT</p><h1>Tell me about<br><em>your idea.</em></h1><p>Have a project or question? Send a message.</p></section><section class="contact"><div><h2>Start a conversation.</h2><p>Complete the form and your email app will open with the message prepared. Replace the sample email in assets/js/main.js before publishing.</p><p><b>Email</b><br>hello@example.com</p></div><form id="contactForm"><label>Your name</label><input required placeholder="Your name"><label>Your email</label><input type="email" required placeholder="Email address"><label>Your message</label><textarea id="msg" rows="5" required placeholder="Tell me about your project"></textarea><button class="btn dark">Prepare Email ↗</button><p class="status" id="status"></p></form></section></main><footer class="footer"><a class="brand" href="index.html">CREATIVE STUDIO</a><p>Ideas into Digital Experiences.</p><p><a href="work.html">Work</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></p><small>© 2026 Creative Studio</small></footer><script src="assets/js/main.js"></script></body></html>
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Creative Web Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#18382b;--deep:#10271e;--cream:#f7f4ec;--gold:#c5a46b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--deep)}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+header{background:var(--deep);color:white}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:25px}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:30px;font-size:13px;color:#d5ded7}
+.navlinks a:hover,.navlinks .active{color:var(--gold)}
+.nav-cta{padding:12px 20px;border:1px solid var(--gold);color:var(--gold);font-size:13px}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{background:var(--deep);color:white;padding:90px 0 100px}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(45px,7vw,72px);max-width:760px;line-height:1.12}
+.hero p{color:#bdc9c0;line-height:1.9;max-width:580px;margin-top:22px;font-size:14px}
+.section{padding:85px 0}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}
+.info h2{font-size:39px;line-height:1.2}
+.info>p{font-size:14px;line-height:1.9;color:#778078;margin:18px 0 30px}
+.detail{padding:20px 0;border-top:1px solid #ded8ca}
+.detail small{font-size:10px;letter-spacing:2px;color:#a17c43}
+.detail p{font-size:14px;margin-top:9px;overflow-wrap:anywhere}
+.form-box{background:white;padding:38px;border:1px solid #e8e3d8;box-shadow:0 15px 40px #142b1b08}
+.form-box h2{font-size:31px;margin-bottom:10px}
+.form-box>p{font-size:13px;color:#778078;margin-bottom:27px}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:9px}
+input,textarea,select{width:100%;padding:14px 15px;border:1px solid #ded8ca;background:#fcfbf8;font:13px 'DM Sans',sans-serif;color:var(--deep);outline:none;margin-bottom:20px}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:125px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+button.submit{width:100%;border:0;background:var(--green);color:white;padding:16px;font:13px 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
+button.submit:hover{background:var(--gold);color:var(--deep)}
+.notice{font-size:11px;color:#81887e;line-height:1.7;margin-top:14px}
+.success{display:none;background:#e9f0e8;color:#234b32;padding:14px;margin-top:17px;font-size:13px;line-height:1.6}
+.cta{background:#ece8dd;text-align:center;padding:65px 20px}
+.cta h2{font-size:37px}
+.cta p{font-size:14px;color:#778078;margin:13px auto 24px;max-width:500px;line-height:1.8}
+.btn{display:inline-block;padding:14px 23px;background:var(--gold);color:var(--deep);font-size:12px}
+footer{background:#0b1d15;color:#aeb8b0;padding:28px 0;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer span{color:var(--gold)}
+@media(max-width:800px){
+.navlinks{display:none;position:absolute;top:82px;left:0;right:0;background:var(--deep);padding:25px 5%;flex-direction:column;z-index:10}
+.navlinks.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}
+.contact-grid{grid-template-columns:1fr;gap:35px}
+.form-box{padding:25px}
+.section{padding:65px 0}
+}
+@media(max-width:480px){.form-row{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<nav>
+<a href="index.html" class="logo">Creative<span>.</span>Studio</a>
+<button class="menu-btn" id="menuBtn">☰</button>
+<div class="navlinks" id="navLinks">
+<a href="index.html">Home</a>
+<a href="work.html">My Work</a>
+<a href="services.html">Services</a>
+<a href="about.html">About</a>
+<a class="active" href="contact.html">Contact</a>
+</div>
+<a href="contact.html" class="nav-cta">Let's Talk ↗</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<div class="kicker">Get in Touch</div>
+<h1>Let's talk about your next idea.</h1>
+<p>Have a website project in mind? Share a few details and start a conversation with Creative Web Studio.</p>
+</div>
+</section>
+
+<main class="section">
+<div class="container contact-grid">
+<div class="info">
+<div class="kicker">Contact Information</div>
+<h2>We would love to hear from you.</h2>
+<p>Whether you have a clear project brief or just an early idea, feel free to reach out. Every great project starts with a conversation.</p>
+
+<div class="detail">
+<small>EMAIL</small>
+<p>hadik89gmail.com@gmail.com</p>
+</div>
+<div class="detail">
+<small>STUDIO</small>
+<p>Creative Web Studio</p>
+</div>
+<div class="detail">
+<small>FOCUS</small>
+<p>Website Design · Front-end Development</p>
+</div>
+</div>
+
+<div class="form-box">
+<h2>Send an Enquiry</h2>
+<p>Fill in the details below. Your email app will open with your message ready to send.</p>
+
+<form id="contactForm">
+<div class="form-row">
+<div>
+<label for="name">Your Name *</label>
+<input id="name" name="name" type="text" placeholder="Enter your name" required>
+</div>
+<div>
+<label for="email">Email Address *</label>
+<input id="email" name="email" type="email" placeholder="you@example.com" required>
+</div>
+</div>
+
+<label for="service">What do you need?</label>
+<select id="service" name="service" required>
+<option value="">Select a service</option>
+<option>Business Website</option>
+<option>Portfolio Website</option>
+<option>Online Store</option>
+<option>Website Redesign</option>
+<option>Other</option>
+</select>
+
+<label for="message">Tell us about your project *</label>
+<textarea id="message" name="message" placeholder="Describe your idea or requirements..." required></textarea>
+
+<button type="submit" class="submit">Prepare My Enquiry ↗</button>
+<div class="success" id="successMessage">Your email app should open with your enquiry. Please review and send it there.</div>
+<p class="notice">This form prepares an email using your email application. It does not send or store your information automatically.</p>
+</form>
+</div>
+</div>
+</main>
+
+<section class="cta">
+<div class="kicker">A New Project Starts Here</div>
+<h2>Ready to create something?</h2>
+<p>Let's turn your idea into a thoughtful digital experience.</p>
+<a href="work.html" class="btn">Explore Our Work ↗</a>
+</section>
+
+<footer>
+<div class="container footer-inner">
+<div>© 2026 <span>Creative Web Studio</span>. All rights reserved.</div>
+<div>Thoughtfully designed · Built with creativity</div>
+</div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(link=>{
+link.addEventListener('click',()=>navLinks.classList.remove('open'));
+});
+
+document.getElementById('contactForm').addEventListener('submit',function(event){
+event.preventDefault();
+const name=document.getElementById('name').value.trim();
+const email=document.getElementById('email').value.trim();
+const service=document.getElementById('service').value;
+const message=document.getElementById('message').value.trim();
+
+const subject=encodeURIComponent('Website Enquiry - '+service);
+const body=encodeURIComponent(
+'Name: '+name+
+'\nEmail: '+email+
+'\nService: '+service+
+'\n\nProject Details:\n'+message
+);
+
+document.getElementById('successMessage').style.display='block';
+window.location.href='mailto:hadik89gmail.com@gmail.com?subject='+subject+'&body='+body;
+});
+</script>
+</body>
+</html>
+```
