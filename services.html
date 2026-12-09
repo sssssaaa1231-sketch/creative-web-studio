@@ -1,1 +1,322 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Services | Creative Studio</title><link rel="stylesheet" href="assets/css/style.css"></head><body><header class="top"><a class="brand" href="index.html">CREATIVE<span>STUDIO ✦</span></a><button class="toggle" aria-label="Menu">☰</button><nav><a href="index.html">Home</a><a href="work.html">My Work</a><a href="services.html">Services</a><a href="about.html">About</a><a class="navbtn" href="contact.html">Contact ↗</a></nav></header><main><section class="pagehero"><p class="eyebrow">WHAT I CAN HELP WITH</p><h1>Digital solutions<br><em>with purpose.</em></h1><p>Simple, useful and carefully crafted web experiences.</p></section><section class="services"><article><small>01</small><h2>Website Design</h2><p>Clear layouts, thoughtful typography, colour systems and responsive designs.</p></article><article><small>02</small><h2>Front-End Development</h2><p>Interactive websites built with HTML, CSS and JavaScript.</p></article><article><small>03</small><h2>Landing Pages</h2><p>Focused pages for products, services and personal brands.</p></article><article><small>04</small><h2>Website Improvements</h2><p>Navigation updates, visual refinements and responsive fixes.</p></article></section><section class="cta"><h2>Have a website idea?</h2><a class="btn" href="contact.html">Let's Discuss ↗</a></section></main><footer class="footer"><a class="brand" href="index.html">CREATIVE STUDIO</a><p>Ideas into Digital Experiences.</p><p><a href="work.html">Work</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></p><small>© 2026 Creative Studio</small></footer><script src="assets/js/main.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | Creative Web Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#18382b;
+  --deep:#10271e;
+  --cream:#f7f4ec;
+  --white:#fff;
+  --gold:#c5a46b;
+  --muted:#788078;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--deep)}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+
+/* HEADER */
+header{background:var(--deep);color:white}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:25px}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:28px;font-size:13px;color:#d5ded7}
+.navlinks a:hover,.navlinks .active{color:var(--gold)}
+.nav-cta{padding:12px 19px;border:1px solid var(--gold);color:var(--gold);font-size:12px}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:26px;cursor:pointer}
+
+/* HERO */
+.hero{background:var(--deep);color:white;padding:95px 0 105px}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(45px,7vw,72px);max-width:780px;line-height:1.12}
+.hero p{color:#bdc9c0;line-height:1.9;max-width:590px;margin-top:22px;font-size:14px}
+.hero-btn{display:inline-block;margin-top:28px;padding:14px 23px;background:var(--gold);color:var(--deep);font-size:12px}
+
+/* GENERAL SECTIONS */
+.section{padding:85px 0}
+.heading{text-align:center;margin-bottom:45px}
+.heading h2{font-size:clamp(32px,5vw,43px)}
+.heading p{color:var(--muted);font-size:14px;margin-top:13px;line-height:1.8}
+
+/* SERVICE CARDS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border:1px solid #e8e3d8;padding:35px 28px;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 15px 35px #142b1b12}
+.number{color:#a17c43;font-size:12px;letter-spacing:2px}
+.symbol{font-size:29px;margin:27px 0 16px;color:var(--gold)}
+.card h3{font-size:25px;margin-bottom:13px}
+.card p{font-size:13px;line-height:1.9;color:var(--muted)}
+.card ul{list-style:none;margin-top:22px;border-top:1px solid #eee9df;padding-top:18px}
+.card li{font-size:12px;color:#59645b;padding:7px 0}
+.card li:before{content:"✓";color:#a17c43;margin-right:9px}
+
+/* PROCESS */
+.process{background:#ece8dd}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{border-top:1px solid var(--gold);padding-top:22px}
+.step small{color:#a17c43;letter-spacing:2px}
+.step h3{font-size:22px;margin:15px 0}
+.step p{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* PRICING */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price-card{padding:32px;background:white;border:1px solid #e8e3d8}
+.price-card.featured{background:var(--green);color:white;border-color:var(--green)}
+.price-card .label{font-size:10px;letter-spacing:2px;color:#a17c43}
+.price-card h3{font-size:25px;margin:15px 0}
+.price-card p{font-size:13px;line-height:1.8;color:var(--muted)}
+.price-card.featured p{color:#c3cec5}
+.price-card ul{list-style:none;margin:22px 0}
+.price-card li{font-size:12px;padding:10px 0;border-bottom:1px solid #e8e3d8}
+.price-card.featured li{border-color:#ffffff25}
+.price-card li:before{content:"✓  ";color:#b99457}
+.price-card a{display:inline-block;padding:12px 18px;background:var(--gold);color:var(--deep);font-size:12px;margin-top:10px}
+.price-card.featured a{background:white}
+
+/* CTA + FOOTER */
+.cta{background:var(--deep);color:white;text-align:center;padding:78px 20px}
+.cta h2{font-size:clamp(30px,5vw,42px)}
+.cta p{font-size:14px;color:#bdc9c0;margin:15px auto 25px;line-height:1.8;max-width:520px}
+.btn{display:inline-block;padding:14px 23px;background:var(--gold);color:var(--deep);font-size:12px}
+footer{background:#0b1d15;color:#aeb8b0;padding:28px 0;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer span{color:var(--gold)}
+
+/* MOBILE */
+@media(max-width:800px){
+.navlinks{display:none;position:absolute;top:82px;left:0;right:0;background:var(--deep);padding:25px 5%;flex-direction:column;z-index:10}
+.navlinks.open{display:flex}
+.menu-btn{display:block}
+.nav-cta{display:none}
+.grid,.pricing{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr 1fr}
+.section{padding:65px 0}
+}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="index.html">Creative<span>.</span></a>
+
+      <div class="navlinks" id="navlinks">
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <a class="nav-cta" href="contact.html">LET'S TALK ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="kicker">WHAT WE DO</div>
+    <h1>Thoughtful websites.<br>Meaningful experiences.</h1>
+    <p>
+      We create beautiful, responsive and user-friendly websites
+      that help businesses build a strong online presence.
+      Every detail is designed with purpose.
+    </p>
+    <a href="#services" class="hero-btn">EXPLORE SERVICES ↗</a>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="heading">
+      <div class="kicker">OUR EXPERTISE</div>
+      <h2>Services We Offer</h2>
+      <p>Digital solutions designed to make your brand stand out.</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="number">01 / DESIGN</div>
+        <div class="symbol">✳</div>
+        <h3>Website Design</h3>
+        <p>Clean, modern and visually engaging website layouts that create a memorable first impression.</p>
+        <ul>
+          <li>Modern UI design</li>
+          <li>Brand-focused layouts</li>
+          <li>Responsive design</li>
+          <li>User-friendly experience</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="number">02 / DEVELOPMENT</div>
+        <div class="symbol">⌘</div>
+        <h3>Web Development</h3>
+        <p>Functional websites built with modern frontend technologies and attention to detail.</p>
+        <ul>
+          <li>HTML, CSS & JavaScript</li>
+          <li>Interactive elements</li>
+          <li>Mobile-friendly pages</li>
+          <li>Clean website structure</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="number">03 / E-COMMERCE</div>
+        <div class="symbol">◇</div>
+        <h3>Online Store Concepts</h3>
+        <p>Beautiful online shopping experiences with product displays and intuitive navigation.</p>
+        <ul>
+          <li>Product catalogues</li>
+          <li>Shopping cart concepts</li>
+          <li>Product categories</li>
+          <li>Storefront design</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section process">
+  <div class="container">
+    <div class="heading">
+      <div class="kicker">HOW WE WORK</div>
+      <h2>A Simple Creative Process</h2>
+      <p>From the first idea to the final website experience.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <small>STEP 01</small>
+        <h3>Discover</h3>
+        <p>We understand your goals, audience and website requirements.</p>
+      </div>
+
+      <div class="step">
+        <small>STEP 02</small>
+        <h3>Plan</h3>
+        <p>We organize the website structure, content and visual direction.</p>
+      </div>
+
+      <div class="step">
+        <small>STEP 03</small>
+        <h3>Create</h3>
+        <p>We develop the pages and build the intended user experience.</p>
+      </div>
+
+      <div class="step">
+        <small>STEP 04</small>
+        <h3>Refine</h3>
+        <p>We review the design, test the pages and polish the final result.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="heading">
+      <div class="kicker">PROJECT OPTIONS</div>
+      <h2>Choose Your Starting Point</h2>
+      <p>Every project is different. These are sample service packages, not fixed quotations.</p>
+    </div>
+
+    <div class="pricing">
+
+      <div class="price-card">
+        <div class="label">STARTER</div>
+        <h3>Landing Page</h3>
+        <p>A focused one-page website for a personal brand, product or small business.</p>
+        <ul>
+          <li>Single-page layout</li>
+          <li>Responsive sections</li>
+          <li>Contact links</li>
+          <li>Basic visual design</li>
+        </ul>
+        <a href="contact.html">DISCUSS PROJECT ↗</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="label">POPULAR CHOICE</div>
+        <h3>Business Website</h3>
+        <p>A polished multi-page website to introduce your business and services.</p>
+        <ul>
+          <li>Multiple website pages</li>
+          <li>Custom visual direction</li>
+          <li>Responsive design</li>
+          <li>Contact section</li>
+        </ul>
+        <a href="contact.html">DISCUSS PROJECT ↗</a>
+      </div>
+
+      <div class="price-card">
+        <div class="label">E-COMMERCE</div>
+        <h3>Online Store</h3>
+        <p>A storefront concept for presenting products in a clear and attractive way.</p>
+        <ul>
+          <li>Product display</li>
+          <li>Category sections</li>
+          <li>Shopping cart concept</li>
+          <li>Mobile-friendly layout</li>
+        </ul>
+        <a href="contact.html">DISCUSS PROJECT ↗</a>
+      </div>
+
+    </div>
+    <p style="text-align:center;color:#858b83;font-size:11px;margin-top:24px">
+      Final project scope and pricing are discussed according to your requirements.
+    </p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="kicker">HAVE A PROJECT IN MIND?</div>
+    <h2>Let's create something meaningful.</h2>
+    <p>Tell us about your idea. Let's explore how we can turn it into a beautiful online experience.</p>
+    <a href="contact.html" class="btn">START A CONVERSATION ↗</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 <span>Creative Web Studio</span>. All rights reserved.</div>
+    <div>Designed with purpose. Built with care.</div>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navlinks = document.getElementById("navlinks");
+
+menuBtn.addEventListener("click", function(){
+  navlinks.classList.toggle("open");
+});
+
+navlinks.querySelectorAll("a").forEach(function(link){
+  link.addEventListener("click", function(){
+    navlinks.classList.remove("open");
+  });
+});
+</script>
+
+</body>
+</html>
