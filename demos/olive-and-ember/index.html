@@ -1,1 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olive & Ember | Demo Website</title><link rel="stylesheet" href="style.css"></head><body><header class="demohead"><a class="brand" href="#home">Olive & Ember</a><button class="toggle" aria-label="Menu">☰</button><nav><a href="#home">Home</a><a href="#story">About</a><a href="#offer">Explore</a><a class="navbtn" href="#contact">Contact</a></nav></header><main><section class="demohero" id="home" style="--photo:url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1500&q=85')"><p class="eyebrow">A THOUGHTFUL EXPERIENCE</p><h1>Good food.<br><em>Good company.</em></h1><p>Your neighbourhood corner for beautiful coffee, fresh flavours and moments worth slowing down for.</p><a class="btn" href="#offer">Explore More ↓</a></section><section class="section" id="story"><div class="sectiontitle"><p class="eyebrow">OUR APPROACH</p><h2>Olive & Ember</h2><p>Made with care, creativity and attention to detail.</p></div><div class="tiles"><article class="tile"><b>☕ Classic Cappuccino</b><p>Rich espresso and silky steamed milk · Sample $4.50</p></article><article class="tile"><b>🥐 Butter Croissant</b><p>Freshly baked, golden and flaky · Sample $3.75</p></article><article class="tile"><b>🥑 Avocado Toast</b><p>Sourdough, avocado and fresh herbs · Sample $9.00</p></article></div></section><section class="band"><h2>Book a table starts here.</h2><a class="btn" href="#contact">Get in Touch ↗</a></section><section class="section" id="offer"><div class="sectiontitle"><p class="eyebrow">DISCOVER MORE</p><h2>Thoughtful details, made for you.</h2></div><div class="tiles"><article class="tile"><b>Personal Touch</b><p>A considered approach to every customer.</p></article><article class="tile"><b>Quality First</b><p>Careful choices and attention to detail.</p></article><article class="tile"><b>Made with Care</b><p>A welcoming experience from start to finish.</p></article></div></section><section class="section" id="contact"><div class="sectiontitle"><p class="eyebrow">SAY HELLO</p><h2>Book a table</h2><p>This is a demo form only. It does not send a real order or booking.</p></div><form class="demoform"><label>Your name</label><input required placeholder="Your name"><label>Email address</label><input type="email" required placeholder="you@example.com"><label>Reservation date</label><input type="date" required><label>Guests</label><select required><option value="">Select guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><button class="btn">Submit Request ↗</button><p class="demo-status" aria-live="polite"></p></form></section></main><a class="back" href="../../work.html">← Back to Portfolio Projects</a><footer class="footer">© 2026 Olive & Ember · Website concept demo<br><a href="#home">Back to top ↑</a></footer><script src="script.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olive & Ember | Demo Website</title><link rel="stylesheet" href="style.css"></head><body><header class="demohead"><a class="brand" href="#home">Olive & Ember</a><button class="toggle" aria-label="Menu">☰</button><nav><a href="#home">Home</a><a href="#story">About</a><a href="#offer">Explore</a><a class="navbtn" href="#contact">Contact</a></nav></header><main><section class="demohero" id="home" style="--photo:url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1500&q=85')"><p class="eyebrow">A THOUGHTFUL EXPERIENCE</p><h1>Good food.<br><em>Good company.</em></h1><p>Your neighbourhood corner for beautiful coffee, fresh flavours and moments worth slowing down for.</p><a class="btn" href="#offer">Explore More ↓</a></section>
+<section class="section" id="story">
+  <div class="sectiontitle">
+    <p class="eyebrow">OUR SIGNATURE MENU</p>
+    <h2>Discover Our Menu</h2>
+    <p>Fresh ingredients, beautiful flavours and dishes made with care.</p>
+  </div>
+  <div class="menu-search">
+    <input type="search" id="menuSearch" placeholder="Search your favourite dish...">
+  </div>
+  <div class="menu-filters">
+    <button class="filter-btn active" data-category="all">All Items</button>
+    <button class="filter-btn" data-category="starters">Starters</button>
+    <button class="filter-btn" data-category="mains">Main Course</button>
+    <button class="filter-btn" data-category="desserts">Desserts</button>
+    <button class="filter-btn" data-category="drinks">Drinks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <article class="menu-card" data-category="starters" data-name="Garlic Bread">
+      <img src="https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=700&q=80" alt="Garlic bread">
+      <div class="menu-info"><span>STARTERS</span><h3>Garlic Bread</h3><p>Toasted bread with garlic butter and fresh herbs.</p><div class="menu-bottom"><b>$6.50</b><button class="details-btn" data-description="Toasted artisan bread with garlic butter and fresh herbs." data-price="$6.50">View Details</button></div></div>
+    </article>
+    <article class="menu-card" data-category="starters" data-name="Garden Salad">
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" alt="Garden salad">
+      <div class="menu-info"><span>STARTERS</span><h3>Garden Salad</h3><p>Fresh greens, seasonal vegetables and house dressing.</p><div class="menu-bottom"><b>$8.00</b><button class="details-btn" data-description="A fresh mix of seasonal vegetables, greens and house dressing." data-price="$8.00">View Details</button></div></div>
+    </article>
+    <article class="menu-card" data-category="mains" data-name="Creamy Pasta">
+      <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80" alt="Creamy pasta">
+      <div class="menu-info"><span>MAIN COURSE</span><h3>Creamy Pasta</h3><p>Rich creamy sauce, parmesan and fresh herbs.</p><div class="menu-bottom"><b>$15.00</b><button class="details-btn" data-description="Pasta tossed in a rich creamy sauce with parmesan and herbs." data-price="$15.00">View Details</button></div></div>
+    </article>
+    <article class="menu-card" data-category="mains" data-name="Grilled Chicken">
+      <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=80" alt="Grilled chicken">
+      <div class="menu-info"><span>MAIN COURSE</span><h3>Grilled Chicken</h3><p>Seasoned grilled chicken served with fresh vegetables.</p><div class="menu-bottom"><b>$18.50</b><button class="details-btn" data-description="Tender grilled chicken with seasoning and fresh seasonal vegetables." data-price="$18.50">View Details</button></div></div>
+    </article>
+    <article class="menu-card" data-category="desserts" data-name="Chocolate Cake">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Chocolate cake">
+      <div class="menu-info"><span>DESSERTS</span><h3>Chocolate Cake</h3><p>Soft chocolate cake with a rich chocolate finish.</p><div class="menu-bottom"><b>$7.50</b><button class="details-btn" data-description="A rich chocolate dessert with a soft, moist texture." data-price="$7.50">View Details</button></div></div>
+    </article>
+    <article class="menu-card" data-category="drinks" data-name="Classic Cappuccino">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80" alt="Cappuccino">
+      <div class="menu-info"><span>DRINKS</span><h3>Classic Cappuccino</h3><p>Espresso with silky steamed milk.</p><div class="menu-bottom"><b>$4.50</b><button class="details-btn" data-description="Fresh espresso topped with silky steamed milk." data-price="$4.50">View Details</button></div></div>
+    </article>
+  </div>
+  <p class="no-results" id="noResults" hidden>No dishes found. Try another search.</p>
+</section>
+<div class="menu-modal" id="menuModal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" aria-label="Close">&times;</button>
+    <p class="eyebrow">OLIVE & EMBER</p>
+    <h2 id="modalTitle">Dish Details</h2>
+    <p id="modalDescription"></p>
+    <strong id="modalPrice"></strong>
+  </div>
+</div>
+<section class="band"><h2>Book a table starts here.</h2><a class="btn" href="#contact">Get in Touch ↗</a></section><section class="section" id="offer"><div class="sectiontitle"><p class="eyebrow">DISCOVER MORE</p><h2>Thoughtful details, made for you.</h2></div><div class="tiles"><article class="tile"><b>Personal Touch</b><p>A considered approach to every customer.</p></article><article class="tile"><b>Quality First</b><p>Careful choices and attention to detail.</p></article><article class="tile"><b>Made with Care</b><p>A welcoming experience from start to finish.</p></article></div></section><section class="section" id="contact"><div class="sectiontitle"><p class="eyebrow">SAY HELLO</p><h2>Book a table</h2><p>This is a demo form only. It does not send a real order or booking.</p></div><form class="demoform"><label>Your name</label><input required placeholder="Your name"><label>Email address</label><input type="email" required placeholder="you@example.com"><label>Reservation date</label><input type="date" required><label>Guests</label><select required><option value="">Select guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><button class="btn">Submit Request ↗</button><p class="demo-status" aria-live="polite"></p></form></section></main><a class="back" href="../../work.html">← Back to Portfolio Projects</a><footer class="footer">© 2026 Olive & Ember · Website concept demo<br><a href="#home">Back to top ↑</a></footer><script src="script.js"></script></body></html>
