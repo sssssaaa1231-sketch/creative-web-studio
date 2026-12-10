@@ -1,151 +1,148 @@
 
-document.addEventListener('DOMContentLoaded', () => {
-  // MOBILE NAVIGATION
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.main-nav');
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (selector, parent = document) => parent.querySelector(selector);
+  const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
-  toggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('open');
-    toggle.textContent = isOpen ? '×' : '☰';
-    toggle.setAttribute('aria-expanded', isOpen);
-  });
+  const toggle = $(".menu-toggle");
+  const nav = $(".main-nav");
 
-  nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggle.textContent = '☰';
-      toggle.setAttribute('aria-expanded', 'false');
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.textContent = open ? "×" : "☰";
+      toggle.setAttribute("aria-expanded", String(open));
     });
-  });
 
-  // MENU SEARCH AND FILTERS
-  const cards = [...document.querySelectorAll('.product-card')];
-  const search = document.querySelector('#menuSearch');
-  const filters = document.querySelectorAll('.filter-btn');
-  const noResults = document.querySelector('#noResults');
+    $$("a", nav).forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.textContent = "☰";
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
 
-  let activeCategory = 'all';
+  const cards = $$(".product-card");
+  const search = $("#menuSearch");
+  const filters = $$(".filter-btn");
+  const noResults = $("#noResults");
+  let activeCategory = "all";
 
   function filterMenu() {
-    const term = search.value.toLowerCase().trim();
+    const term = search ? search.value.toLowerCase().trim() : "";
     let visible = 0;
 
     cards.forEach(card => {
       const categoryMatch =
-        activeCategory === 'all' ||
+        activeCategory === "all" ||
         card.dataset.category === activeCategory;
 
-      const searchMatch =
-        card.textContent.toLowerCase().includes(term);
-
+      const searchMatch = card.textContent.toLowerCase().includes(term);
       card.hidden = !(categoryMatch && searchMatch);
 
       if (!card.hidden) visible++;
     });
 
-    noResults.hidden = visible !== 0;
+    if (noResults) noResults.hidden = visible > 0;
   }
 
   filters.forEach(button => {
-    button.addEventListener('click', () => {
-      filters.forEach(item => item.classList.remove('active'));
-      button.classList.add('active');
+    button.addEventListener("click", () => {
+      filters.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
       activeCategory = button.dataset.category;
       filterMenu();
     });
   });
 
-  search.addEventListener('input', filterMenu);
+  if (search) search.addEventListener("input", filterMenu);
 
-  // MODAL HELPERS
   function openModal(id) {
-    document.getElementById(id).classList.add('open');
-    document.getElementById(id).setAttribute('aria-hidden', 'false');
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
   }
 
   function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
-    document.getElementById(id).setAttribute('aria-hidden', 'true');
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
   }
 
-  document.querySelectorAll('[data-close]').forEach(button => {
-    button.addEventListener('click', () => {
-      closeModal(button.dataset.close);
-    });
+  $$("[data-close]").forEach(button => {
+    button.addEventListener("click", () => closeModal(button.dataset.close));
   });
 
-  document.querySelectorAll('.modal').forEach(modal => {
-    modal.addEventListener('click', event => {
+  $$(".modal").forEach(modal => {
+    modal.addEventListener("click", event => {
       if (event.target === modal) closeModal(modal.id);
     });
   });
 
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      document.querySelectorAll('.modal.open').forEach(modal => {
-        closeModal(modal.id);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      $$(".modal.open").forEach(modal => closeModal(modal.id));
+    }
+  });
+
+  cards.forEach(card => {
+    const details = $(".details-btn", card);
+
+    if (details) {
+      details.addEventListener("click", () => {
+        const title = $("#detailTitle");
+        const description = $("#detailDescription");
+        const price = $("#detailPrice");
+
+        if (title) title.textContent = $("h3", card)?.textContent || "";
+        if (description) description.textContent = $(".product-info p", card)?.textContent || "";
+        if (price) price.textContent = $(".product-bottom strong", card)?.textContent || "";
+
+        openModal("detailModal");
       });
     }
   });
 
-  // PRODUCT DETAILS
-  cards.forEach(card => {
-    card.querySelector('.details-btn').addEventListener('click', () => {
-      document.querySelector('#detailTitle').textContent =
-        card.querySelector('h3').textContent;
-
-      document.querySelector('#detailDescription').textContent =
-        card.querySelector('.product-info p').textContent;
-
-      document.querySelector('#detailPrice').textContent =
-        card.querySelector('.product-bottom strong').textContent;
-
-      openModal('detailModal');
-    });
-  });
-
-  // SHOPPING CART
   let cart = [];
 
-  const cartFloat = document.querySelector('#cartFloat');
-  const cartCount = document.querySelector('#cartCount');
-  const cartTotal = document.querySelector('#cartTotal');
-  const cartItems = document.querySelector('#cartItems');
-  const cartModalTotal = document.querySelector('#cartModalTotal');
+  const cartFloat = $("#cartFloat");
+  const cartCount = $("#cartCount");
+  const cartTotal = $("#cartTotal");
+  const cartItems = $("#cartItems");
+  const cartModalTotal = $("#cartModalTotal");
 
   function updateCart() {
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-    const total = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
-    );
+    if (cartCount) cartCount.textContent = count;
+    if (cartTotal) cartTotal.textContent = "$" + total.toFixed(2);
+    if (cartModalTotal) cartModalTotal.textContent = "$" + total.toFixed(2);
+    if (cartFloat) cartFloat.hidden = count === 0;
 
-    cartCount.textContent = count;
-    cartTotal.textContent = '$' + total.toFixed(2);
-    cartModalTotal.textContent = '$' + total.toFixed(2);
+    if (!cartItems) return;
 
-    cartFloat.hidden = count === 0;
-
-    cartItems.innerHTML = '';
+    cartItems.replaceChildren();
 
     if (cart.length === 0) {
-      cartItems.textContent = 'Your cart is empty.';
+      cartItems.textContent = "Your cart is empty.";
       return;
     }
 
     cart.forEach(item => {
-      const line = document.createElement('div');
-      line.className = 'cart-line';
+      const line = document.createElement("div");
+      line.className = "cart-line";
 
-      const name = document.createElement('span');
-      name.textContent =
-        `${item.name} × ${item.quantity} — $${(item.price * item.quantity).toFixed(2)}`;
+      const name = document.createElement("span");
+      name.textContent = `${item.name} × ${item.quantity} — $${(item.price * item.quantity).toFixed(2)}`;
 
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.textContent = 'Remove';
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Remove";
 
-      remove.addEventListener('click', () => {
+      remove.addEventListener("click", () => {
         cart = cart.filter(product => product.name !== item.name);
         updateCart();
       });
@@ -156,13 +153,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   cards.forEach(card => {
-    card.querySelector('.add-cart-btn').addEventListener('click', event => {
-      const name = card.querySelector('h3').textContent;
+    const addButton = $(".add-cart-btn", card);
 
-      const price = Number(
-        card.querySelector('.product-bottom strong')
-          .textContent.replace('$', '')
-      );
+    if (!addButton) return;
+
+    addButton.addEventListener("click", () => {
+      const name = $("h3", card)?.textContent || "Dish";
+      const priceText = $(".product-bottom strong", card)?.textContent || "$0";
+      const price = Number(priceText.replace(/[^0-9.]/g, ""));
 
       const existing = cart.find(item => item.name === name);
 
@@ -173,55 +171,62 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       updateCart();
-
-      const button = event.currentTarget;
-      button.textContent = 'Added ✓';
+      addButton.textContent = "Added ✓";
 
       setTimeout(() => {
-        button.textContent = 'Add +';
+        addButton.textContent = "Add +";
       }, 1000);
     });
   });
 
-  document.querySelector('#openCart').addEventListener('click', () => {
-    updateCart();
-    openModal('cartModal');
-  });
+  const openCart = $("#openCart");
 
-  // GALLERY IMAGE PREVIEW
-  document.querySelectorAll('.gallery-item').forEach(button => {
-    button.addEventListener('click', () => {
-      const image = button.querySelector('img');
+  if (openCart) {
+    openCart.addEventListener("click", () => {
+      updateCart();
+      openModal("cartModal");
+    });
+  }
 
-      document.querySelector('#lightboxImage').src = image.src;
-      document.querySelector('#lightboxImage').alt = image.alt;
+  $$(".gallery-item").forEach(button => {
+    button.addEventListener("click", () => {
+      const image = $("img", button);
+      const preview = $("#lightboxImage");
 
-      openModal('imageModal');
+      if (image && preview) {
+        preview.src = image.src;
+        preview.alt = image.alt;
+        openModal("imageModal");
+      }
     });
   });
 
-  // RESERVATION DEMO FORM
-  const form = document.querySelector('#reservationForm');
-  const dateInput = document.querySelector('#visitDate');
+  const form = $("#reservationForm");
+  const dateInput = $("#visitDate");
 
-  const today = new Date();
-  const localDate = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-  ).toISOString().split('T')[0];
+  if (form && dateInput) {
+    const today = new Date();
+    const localDate = new Date(
+      today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
 
-  dateInput.min = localDate;
-
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-
-    if (!form.reportValidity()) return;
-
-    document.querySelector('#formStatus').textContent =
-      'Thank you! Your demo reservation request has been received on this page.';
-
-    form.reset();
     dateInput.min = localDate;
-  });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const status = $("#formStatus");
+      if (status) {
+        status.textContent =
+          "Thank you! Your demo reservation request has been received.";
+      }
+
+      form.reset();
+      dateInput.min = localDate;
+    });
+  }
 
   updateCart();
 });
