@@ -315,38 +315,34 @@ box-shadow:0 20px 45px #142b1b15;
 }
 
 .project-art{
-height:240px;
-display:flex;
-align-items:center;
-justify-content:center;
+height:260px;
 position:relative;
 overflow:hidden;
+background:#e9e5db;
 }
 
-.project-art:before{
-content:"";
+.project-art img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+transition:transform .5s ease;
+}
+
+.project:hover .project-art img{
+transform:scale(1.06);
+}
+
+.project-art .preview-label{
 position:absolute;
-width:190px;
-height:190px;
-border:1px solid #ffffff75;
-border-radius:50%;
-transition:.4s;
+bottom:14px;
+left:14px;
+background:#10271e;
+color:#fff;
+padding:9px 14px;
+font-size:10px;
+letter-spacing:1px;
 }
-
-.project:hover .project-art:before{transform:scale(1.2)}
-
-.project-art span{
-font-family:'Playfair Display',serif;
-font-size:30px;
-color:white;
-position:relative;
-text-align:center;
-}
-
-.olive{background:linear-gradient(135deg,#1c392c,#718568)}
-.bloom{background:linear-gradient(135deg,#9b756b,#e1bdae)}
-.aster{background:linear-gradient(135deg,#545d57,#b0a88e)}
-
 .project-info{padding:27px}
 .project-type{
 font-size:10px;
