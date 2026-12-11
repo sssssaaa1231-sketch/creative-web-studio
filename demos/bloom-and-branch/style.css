@@ -1250,3 +1250,33 @@ img {
     flex-direction: column;
   }
 }
+.main-website-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  background: #344b3d;
+  color: #fff !important;
+  border: 1px solid #344b3d;
+  border-radius: 50px;
+  text-decoration: none !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  white-space: nowrap;
+  transition: .3s ease;
+}
+
+.main-website-btn span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.main-website-btn:hover {
+  background: #d8b98c;
+  color: #263b30 !important;
+  border-color: #d8b98c;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0,0,0,.12);
+}
