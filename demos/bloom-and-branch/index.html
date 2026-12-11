@@ -10,6 +10,256 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bloom & Branch — beautiful flowers and thoughtful bouquets for every occasion.">
+  <title>Bloom & Branch | Floral Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="announcement">
+  <span>✿</span> A LITTLE BEAUTY, DELIVERED — FREE DELIVERY ABOVE PKR 5,000 <span>✿</span>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#home">Bloom <span>&</span> Branch<span class="brand-dot">.</span></a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav class="main-nav" id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#shop">Shop Flowers</a>
+    <a href="#collections">Collections</a>
+    <a href="#story">Our Story</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button class="bag-button" id="openCart">
+    Shopping Bag <span id="cartCount">0</span>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">THE ART OF GIVING FLOWERS</p>
+      <h1>Say it with<br><em>beautiful blooms.</em></h1>
+      <p class="hero-description">
+        Thoughtfully curated flowers, elegant bouquets and little moments
+        of beauty — made to brighten someone's day.
+      </p>
+      <div class="hero-actions">
+        <a href="#shop" class="button button-dark">EXPLORE FLOWERS ↗</a>
+        <a href="#story" class="text-link">Discover our story</a>
+      </div>
+      <div class="hero-note">
+        <span>✿</span>
+        <p>Beautifully arranged. Thoughtfully delivered.</p>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-caption">
+        <span>THE BLOOM EDIT</span>
+        <strong>Made with love</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div class="benefit">
+      <span class="benefit-icon">✿</span>
+      <div><strong>Thoughtful Designs</strong><small>Every bouquet tells a story</small></div>
+    </div>
+    <div class="benefit">
+      <span class="benefit-icon">❀</span>
+      <div><strong>Beautiful Blooms</strong><small>Curated floral collections</small></div>
+    </div>
+    <div class="benefit">
+      <span class="benefit-icon">♡</span>
+      <div><strong>Easy Shopping</strong><small>A lovely shopping experience</small></div>
+    </div>
+  </section>
+
+  <section class="shop section-padding" id="shop">
+    <div class="section-heading">
+      <p class="eyebrow">A WORLD IN BLOOM</p>
+      <h2>Flowers to fall <em>in love with.</em></h2>
+      <p>Find something beautiful for every person and every occasion.</p>
+    </div>
+
+    <div class="shop-toolbar">
+      <div class="category-list" id="categories">
+        <button class="category-btn active" data-category="All">All Flowers</button>
+        <button class="category-btn" data-category="Roses">Roses</button>
+        <button class="category-btn" data-category="Tulips">Tulips</button>
+        <button class="category-btn" data-category="Lilies">Lilies</button>
+        <button class="category-btn" data-category="Sunflowers">Sunflowers</button>
+        <button class="category-btn" data-category="Orchids">Orchids</button>
+        <button class="category-btn" data-category="Mixed">Mixed</button>
+      </div>
+      <input id="searchInput" class="search-input" type="search" placeholder="Search flowers...">
+    </div>
+
+    <div class="product-grid" id="products"></div>
+  </section>
+
+  <section class="collection-section" id="collections">
+    <div class="collection-image"></div>
+    <div class="collection-content">
+      <p class="eyebrow">A GIFT THAT SPEAKS</p>
+      <h2>Little gestures.<br><em>Lasting memories.</em></h2>
+      <p>From celebrations to simple everyday surprises, flowers make ordinary moments feel extraordinary.</p>
+      <a href="#shop" class="button button-light">FIND YOUR BOUQUET ↗</a>
+    </div>
+  </section>
+
+  <section class="story section-padding" id="story">
+    <div class="story-photo">
+      <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85" alt="Beautiful seasonal flower arrangement" loading="lazy">
+    </div>
+    <div class="story-content">
+      <p class="eyebrow">THE BLOOM & BRANCH WAY</p>
+      <h2>Beauty in every <em>little detail.</em></h2>
+      <p>We believe flowers are more than just flowers. They are warm wishes, thoughtful gestures and beautiful ways to connect with the people who matter.</p>
+      <p>Our collections celebrate colour, texture and the simple joy of giving something meaningful.</p>
+      <a href="#shop" class="text-link">Explore our collection ↗</a>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <p class="eyebrow">A NOTE FROM US</p>
+    <h2>“Where words fall short,<br><em>flowers speak beautifully.”</em></h2>
+    <span>THE BLOOM & BRANCH PHILOSOPHY</span>
+  </section>
+
+  <section class="newsletter" id="contact">
+    <div>
+      <p class="eyebrow">A LITTLE NOTE OF BEAUTY</p>
+      <h2>Stay in the <em>bloom.</em></h2>
+      <p>Join our floral mailing list for collection updates and inspiration.</p>
+    </div>
+    <form id="newsletterForm" class="newsletter-form">
+      <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+      <button type="submit">SUBSCRIBE ↗</button>
+      <p id="newsletterMessage" class="form-message" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <a class="footer-brand" href="#home">Bloom <span>&</span> Branch.</a>
+      <p>Thoughtful flowers for meaningful moments.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#story">Our Story</a>
+      <a href="#contact">Contact</a>
+      <a href="../../index.html">Main Portfolio</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Bloom & Branch · Portfolio Demo Store</span>
+    <span>Made with love and flowers ✿</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping bag" aria-hidden="true">
+  <div class="cart-header">
+    <div>
+      <p class="eyebrow">YOUR SELECTION</p>
+      <h2>Shopping Bag</h2>
+    </div>
+    <button class="close-button" id="closeCart" aria-label="Close bag">×</button>
+  </div>
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-footer">
+    <div class="total-row"><span>Subtotal</span><strong id="subtotal">PKR 0</strong></div>
+    <div class="total-row"><span>Delivery</span><strong id="delivery">PKR 0</strong></div>
+    <div class="total-row grand-total"><span>Total</span><strong id="grandTotal">PKR 0</strong></div>
+    <button class="button button-dark checkout-button" id="checkoutBtn">CONTINUE TO CHECKOUT →</button>
+    <p class="cart-note">Demo store — no real payment is processed.</p>
+  </div>
+</aside>
+
+<div class="checkout-modal" id="checkoutModal" aria-hidden="true">
+  <div class="checkout-box">
+    <button class="close-button checkout-close" id="closeCheckout" aria-label="Close checkout">×</button>
+    <p class="eyebrow">ALMOST THERE</p>
+    <h2>Complete your order.</h2>
+    <p class="checkout-intro">Enter your details for this demonstration order.</p>
+
+    <form id="checkoutForm">
+      <label for="customerName">Full Name</label>
+      <input id="customerName" name="name" type="text" placeholder="Your full name" required>
+
+      <label for="customerEmail">Email Address</label>
+      <input id="customerEmail" name="email" type="email" placeholder="you@example.com" required>
+
+      <label for="customerPhone">Phone Number</label>
+      <input id="customerPhone" name="phone" type="tel" placeholder="Your phone number" required>
+
+      <label for="customerAddress">Delivery Address</label>
+      <textarea id="customerAddress" name="address" placeholder="Your delivery address" required></textarea>
+
+      <button class="button button-dark full-button" type="submit">PLACE DEMO ORDER ↗</button>
+    </form>
+
+    <div class="confirmation" id="confirmation" aria-live="polite"></div>
+  </div>
+</div>
+
+<section class="account-section" id="account">
+  <div class="account-card">
+    <p class="eyebrow">YOUR LITTLE FLOWER CORNER</p>
+    <h2>Welcome to <em>Bloom & Branch.</em></h2>
+    <p class="account-description">Explore our demo customer account experience.</p>
+
+    <div class="account-tabs">
+      <button type="button" class="account-tab active" id="loginTab">Login</button>
+      <button type="button" class="account-tab" id="signupTab">Sign Up</button>
+    </div>
+
+    <form id="loginForm">
+      <label for="loginEmail">Email Address</label>
+      <input id="loginEmail" type="email" placeholder="Enter your email" required>
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter your password" required minlength="6">
+      <button type="submit" class="button button-dark full-button">LOGIN ↗</button>
+    </form>
+
+    <form id="signupForm" hidden>
+      <label for="signupName">Full Name</label>
+      <input id="signupName" type="text" placeholder="Your name" required>
+      <label for="signupEmail">Email Address</label>
+      <input id="signupEmail" type="email" placeholder="Your email" required>
+      <label for="signupPassword">Create Password</label>
+      <input id="signupPassword" type="password" placeholder="At least 6 characters" required minlength="6">
+      <button type="submit" class="button button-dark full-button">CREATE DEMO ACCOUNT ↗</button>
+    </form>
+
+    <p class="account-message" id="accountMessage" aria-live="polite"></p>
+    <p class="account-note">Demo interface only. No account details or passwords are saved.</p>
+  </div>
+</section>
+
+</body>
+</html>
   <script src="script.js" defer></script>
 </head>
 <body>
