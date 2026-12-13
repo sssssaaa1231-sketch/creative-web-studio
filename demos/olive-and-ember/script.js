@@ -1,232 +1,453 @@
-
 document.addEventListener("DOMContentLoaded", () => {
-  const $ = (selector, parent = document) => parent.querySelector(selector);
-  const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
 
-  const toggle = $(".menu-toggle");
-  const nav = $(".main-nav");
+  const menuSearch = document.getElementById("menuSearch");
+  const menuFilters = document.getElementById("menuFilters");
+  const productCards = document.querySelectorAll(".product-card");
+  const noResults = document.getElementById("noResults");
 
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      toggle.textContent = open ? "×" : "☰";
-      toggle.setAttribute("aria-expanded", String(open));
+  const cartDrawer = document.getElementById("cartDrawer");
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const headerCartButton = document.getElementById("headerCartButton");
+  const closeCart = document.getElementById("closeCart");
+  const bannerOrderButton = document.getElementById("bannerOrderButton");
+
+  const cartItemsContainer = document.getElementById("cartItems");
+  const cartSubtotal = document.getElementById("cartSubtotal");
+  const deliveryEstimate = document.getElementById("deliveryEstimate");
+  const cartGrandTotal = document.getElementById("cartGrandTotal");
+  const cartCount = document.getElementById("headerCartCount");
+  const checkoutButton = document.getElementById("checkoutButton");
+
+  const detailModal = document.getElementById("detailModal");
+  const detailTitle = document.getElementById("detailTitle");
+  const detailDescription = document.getElementById("detailDescription");
+  const detailPrice = document.getElementById("detailPrice");
+  const detailAddButton = document.getElementById("detailAddButton");
+
+  const checkoutModal = document.getElementById("checkoutModal");
+  const checkoutForm = document.getElementById("checkoutForm");
+  const checkoutStatus = document.getElementById("checkoutStatus");
+
+  const reservationForm = document.getElementById("reservationForm");
+  const formStatus = document.getElementById("formStatus");
+  const visitDate = document.getElementById("visitDate");
+
+  const toast = document.getElementById("cartToast");
+  const toastMessage = document.getElementById("toastMessage");
+  const toastViewCart = document.getElementById("toastViewCart");
+  const toastClose = document.getElementById("toastClose");
+
+  const imageModal = document.getElementById("imageModal");
+  const lightboxImage = document.getElementById("lightboxImage");
+
+  let cart = [];
+  let selectedProduct = null;
+  let toastTimer = null;
+
+  const money = amount => "$" + amount.toFixed(2);
+
+  // MOBILE NAVIGATION
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
     });
 
-    $$("a", nav).forEach(link => {
+    mainNav.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        toggle.textContent = "☰";
-        toggle.setAttribute("aria-expanded", "false");
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
       });
     });
   }
 
-  const cards = $$(".product-card");
-  const search = $("#menuSearch");
-  const filters = $$(".filter-btn");
-  const noResults = $("#noResults");
+  // MENU SEARCH AND FILTERS
+
   let activeCategory = "all";
 
   function filterMenu() {
-    const term = search ? search.value.toLowerCase().trim() : "";
-    let visible = 0;
+    const searchText = menuSearch.value.trim().toLowerCase();
+    let visibleCount = 0;
 
-    cards.forEach(card => {
-      const categoryMatch =
-        activeCategory === "all" ||
-        card.dataset.category === activeCategory;
+    productCards.forEach(card => {
+      const category = card.dataset.category || "";
+      const name = card.dataset.name || "";
+      const description = card.querySelector(".product-info > p")?.textContent || "";
 
-      const searchMatch = card.textContent.toLowerCase().includes(term);
-      card.hidden = !(categoryMatch && searchMatch);
+      const matchesCategory =
+        activeCategory === "all" || category === activeCategory;
 
-      if (!card.hidden) visible++;
+      const matchesSearch =
+        name.toLowerCase().includes(searchText) ||
+        description.toLowerCase().includes(searchText);
+
+      const visible = matchesCategory && matchesSearch;
+
+      card.hidden = !visible;
+
+      if (visible) visibleCount++;
     });
 
-    if (noResults) noResults.hidden = visible > 0;
-  }
-
-  filters.forEach(button => {
-    button.addEventListener("click", () => {
-      filters.forEach(item => item.classList.remove("active"));
-      button.classList.add("active");
-      activeCategory = button.dataset.category;
-      filterMenu();
-    });
-  });
-
-  if (search) search.addEventListener("input", filterMenu);
-
-  function openModal(id) {
-    const modal = document.getElementById(id);
-    if (!modal) return;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-  }
-
-  function closeModal(id) {
-    const modal = document.getElementById(id);
-    if (!modal) return;
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-  }
-
-  $$("[data-close]").forEach(button => {
-    button.addEventListener("click", () => closeModal(button.dataset.close));
-  });
-
-  $$(".modal").forEach(modal => {
-    modal.addEventListener("click", event => {
-      if (event.target === modal) closeModal(modal.id);
-    });
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      $$(".modal.open").forEach(modal => closeModal(modal.id));
+    if (noResults) {
+      noResults.hidden = visibleCount !== 0;
     }
-  });
+  }
 
-  cards.forEach(card => {
-    const details = $(".details-btn", card);
+  if (menuFilters) {
+    menuFilters.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        menuFilters.querySelectorAll(".filter-btn").forEach(btn => {
+          btn.classList.remove("active");
+        });
 
-    if (details) {
-      details.addEventListener("click", () => {
-        const title = $("#detailTitle");
-        const description = $("#detailDescription");
-        const price = $("#detailPrice");
+        button.classList.add("active");
+        activeCategory = button.dataset.category || "all";
+        filterMenu();
+      });
+    });
+  }
 
-        if (title) title.textContent = $("h3", card)?.textContent || "";
-        if (description) description.textContent = $(".product-info p", card)?.textContent || "";
-        if (price) price.textContent = $(".product-bottom strong", card)?.textContent || "";
+  if (menuSearch) {
+    menuSearch.addEventListener("input", filterMenu);
+  }
 
-        openModal("detailModal");
+  // TOAST NOTIFICATION
+
+  function showToast(message) {
+    if (!toast) return;
+
+    toastMessage.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 3500);
+  }
+
+  if (toastClose) {
+    toastClose.addEventListener("click", () => {
+      toast.classList.remove("show");
+    });
+  }
+
+  // CART DRAWER
+
+  function openCart() {
+    cartDrawer.classList.add("open");
+    cartDrawer.setAttribute("aria-hidden", "false");
+    modalBackdrop.classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeCartDrawer() {
+    cartDrawer.classList.remove("open");
+    cartDrawer.setAttribute("aria-hidden", "true");
+
+    if (!document.querySelector(".modal.open")) {
+      modalBackdrop.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+  }
+
+  if (headerCartButton) {
+    headerCartButton.addEventListener("click", openCart);
+  }
+
+  if (closeCart) {
+    closeCart.addEventListener("click", closeCartDrawer);
+  }
+
+  if (bannerOrderButton) {
+    bannerOrderButton.addEventListener("click", () => {
+      document.getElementById("menu").scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+  }
+
+  if (toastViewCart) {
+    toastViewCart.addEventListener("click", () => {
+      toast.classList.remove("show");
+      openCart();
+    });
+  }
+
+  // ADD PRODUCTS TO CART
+
+  function getProductDetails(card) {
+    const name = card.dataset.name;
+    const priceText = card.querySelector(".product-bottom > strong")?.textContent || "$0";
+    const price = Number(priceText.replace(/[^0-9.]/g, ""));
+
+    return { name, price };
+  }
+
+  function addToCart(product) {
+    const existing = cart.find(item => item.name === product.name);
+
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({
+        name: product.name,
+        price: product.price,
+        quantity: 1
       });
     }
+
+    updateCart();
+    showToast(product.name + " added to your bag");
+  }
+
+  document.querySelectorAll(".add-cart-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".product-card");
+      if (!card) return;
+
+      addToCart(getProductDetails(card));
+    });
   });
 
-  let cart = [];
-
-  const cartFloat = $("#cartFloat");
-  const cartCount = $("#cartCount");
-  const cartTotal = $("#cartTotal");
-  const cartItems = $("#cartItems");
-  const cartModalTotal = $("#cartModalTotal");
+  // UPDATE CART DISPLAY
 
   function updateCart() {
-    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const subtotal = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
 
-    if (cartCount) cartCount.textContent = count;
-    if (cartTotal) cartTotal.textContent = "$" + total.toFixed(2);
-    if (cartModalTotal) cartModalTotal.textContent = "$" + total.toFixed(2);
-    if (cartFloat) cartFloat.hidden = count === 0;
+    const delivery = itemCount > 0 ? 2.50 : 0;
+    const total = subtotal + delivery;
 
-    if (!cartItems) return;
+    cartCount.textContent = itemCount;
+    cartSubtotal.textContent = money(subtotal);
+    deliveryEstimate.textContent = money(delivery);
+    cartGrandTotal.textContent = money(total);
 
-    cartItems.replaceChildren();
+    checkoutButton.disabled = itemCount === 0;
 
     if (cart.length === 0) {
-      cartItems.textContent = "Your cart is empty.";
+      cartItemsContainer.innerHTML =
+        '<p class="empty-cart">Your bag is waiting for something delicious.</p>';
       return;
     }
 
+    cartItemsContainer.innerHTML = "";
+
     cart.forEach(item => {
-      const line = document.createElement("div");
-      line.className = "cart-line";
+      const row = document.createElement("div");
+      row.className = "cart-item";
 
-      const name = document.createElement("span");
-      name.textContent = `${item.name} × ${item.quantity} — $${(item.price * item.quantity).toFixed(2)}`;
+      const information = document.createElement("div");
 
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.textContent = "Remove";
+      const heading = document.createElement("h4");
+      heading.textContent = item.name;
 
-      remove.addEventListener("click", () => {
-        cart = cart.filter(product => product.name !== item.name);
-        updateCart();
-      });
+      const price = document.createElement("p");
+      price.textContent = money(item.price) + " each";
 
-      line.append(name, remove);
-      cartItems.appendChild(line);
+      information.append(heading, price);
+
+      const controls = document.createElement("div");
+      controls.className = "cart-item-controls";
+
+      const minus = document.createElement("button");
+      minus.type = "button";
+      minus.textContent = "−";
+      minus.setAttribute("aria-label", "Decrease quantity");
+
+      const quantity = document.createElement("span");
+      quantity.textContent = item.quantity;
+
+      const plus = document.createElement("button");
+      plus.type = "button";
+      plus.textContent = "+";
+      plus.setAttribute("aria-label", "Increase quantity");
+
+      minus.addEventListener("click", () => changeQuantity(item.name, -1));
+      plus.addEventListener("click", () => changeQuantity(item.name, 1));
+
+      controls.append(minus, quantity, plus);
+      row.append(information, controls);
+      cartItemsContainer.appendChild(row);
     });
   }
 
-  cards.forEach(card => {
-    const addButton = $(".add-cart-btn", card);
+  function changeQuantity(name, change) {
+    const item = cart.find(product => product.name === name);
+    if (!item) return;
 
-    if (!addButton) return;
+    item.quantity += change;
 
-    addButton.addEventListener("click", () => {
-      const name = $("h3", card)?.textContent || "Dish";
-      const priceText = $(".product-bottom strong", card)?.textContent || "$0";
-      const price = Number(priceText.replace(/[^0-9.]/g, ""));
+    if (item.quantity <= 0) {
+      cart = cart.filter(product => product.name !== name);
+    }
 
-      const existing = cart.find(item => item.name === name);
-
-      if (existing) {
-        existing.quantity++;
-      } else {
-        cart.push({ name, price, quantity: 1 });
-      }
-
-      updateCart();
-      addButton.textContent = "Added ✓";
-
-      setTimeout(() => {
-        addButton.textContent = "Add +";
-      }, 1000);
-    });
-  });
-
-  const openCart = $("#openCart");
-
-  if (openCart) {
-    openCart.addEventListener("click", () => {
-      updateCart();
-      openModal("cartModal");
-    });
+    updateCart();
   }
 
-  $$(".gallery-item").forEach(button => {
+  // PRODUCT DETAILS MODAL
+
+  function openModal(modal) {
+    if (!modal) return;
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    modalBackdrop.classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal(modal) {
+    if (!modal) return;
+
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+
+    if (!document.querySelector(".modal.open") && !cartDrawer.classList.contains("open")) {
+      modalBackdrop.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+  }
+
+  document.querySelectorAll(".details-btn").forEach(button => {
     button.addEventListener("click", () => {
-      const image = $("img", button);
-      const preview = $("#lightboxImage");
+      const card = button.closest(".product-card");
+      if (!card) return;
 
-      if (image && preview) {
-        preview.src = image.src;
-        preview.alt = image.alt;
-        openModal("imageModal");
-      }
+      selectedProduct = getProductDetails(card);
+
+      detailTitle.textContent = selectedProduct.name;
+      detailDescription.textContent =
+        card.querySelector(".product-info > p").textContent;
+      detailPrice.textContent = money(selectedProduct.price);
+
+      openModal(detailModal);
     });
   });
 
-  const form = $("#reservationForm");
-  const dateInput = $("#visitDate");
+  if (detailAddButton) {
+    detailAddButton.addEventListener("click", () => {
+      if (!selectedProduct) return;
 
-  if (form && dateInput) {
+      addToCart(selectedProduct);
+      closeModal(detailModal);
+    });
+  }
+
+  // CLOSE MODALS
+
+  document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", () => {
+      const modal = document.getElementById(button.dataset.close);
+      closeModal(modal);
+    });
+  });
+
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener("click", () => {
+      closeCartDrawer();
+
+      document.querySelectorAll(".modal.open").forEach(modal => {
+        closeModal(modal);
+      });
+    });
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeCartDrawer();
+
+      document.querySelectorAll(".modal.open").forEach(modal => {
+        closeModal(modal);
+      });
+    }
+  });
+
+  // GALLERY LIGHTBOX
+
+  document.querySelectorAll(".gallery-item").forEach(button => {
+    button.addEventListener("click", () => {
+      const image = button.querySelector("img");
+      if (!image) return;
+
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+
+      openModal(imageModal);
+    });
+  });
+
+  // RESERVATION FORM
+
+  if (visitDate) {
     const today = new Date();
     const localDate = new Date(
       today.getTime() - today.getTimezoneOffset() * 60000
     ).toISOString().split("T")[0];
 
-    dateInput.min = localDate;
+    visitDate.min = localDate;
+  }
 
-    form.addEventListener("submit", event => {
+  if (reservationForm) {
+    reservationForm.addEventListener("submit", event => {
       event.preventDefault();
 
-      if (!form.reportValidity()) return;
+      if (!reservationForm.reportValidity()) return;
 
-      const status = $("#formStatus");
-      if (status) {
-        status.textContent =
-          "Thank you! Your demo reservation request has been received.";
+      formStatus.textContent =
+        "Thank you! Your demo reservation request has been prepared.";
+
+      reservationForm.reset();
+
+      if (visitDate) {
+        const today = new Date();
+        visitDate.min = new Date(
+          today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
       }
-
-      form.reset();
-      dateInput.min = localDate;
     });
   }
+
+  // DEMO CHECKOUT
+
+  if (checkoutButton) {
+    checkoutButton.addEventListener("click", () => {
+      if (cart.length === 0) return;
+
+      closeCartDrawer();
+      openModal(checkoutModal);
+      checkoutStatus.textContent = "";
+    });
+  }
+
+  if (checkoutForm) {
+    checkoutForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!checkoutForm.reportValidity()) return;
+
+      checkoutStatus.textContent =
+        "Demo order completed! No real order or payment was processed.";
+
+      checkoutForm.reset();
+      cart = [];
+      updateCart();
+
+      setTimeout(() => {
+        closeModal(checkoutModal);
+      }, 2200);
+    });
+  }
+
+  // INITIAL CART STATE
 
   updateCart();
 });
